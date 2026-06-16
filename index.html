@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mekanik Montaj Hat Dengeleme Sistemi</title>
+<style>
+:root {
+  --basak:#b5121b; --basak-dark:#8f0e16; --asko:#16476f; --asko-dark:#0e2c49;
+  --bg:#f4f7fb; --card:#ffffff; --line:#dde6f0; --text:#1f2937; --muted:#667085;
+  --green:#15803d; --amber:#b45309; --blue:#1d4ed8;
+}
+*{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#fafcff,#eef3f8);color:var(--text)}
+.hide{display:none!important} button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 10%,#fee2e2,transparent 30%),linear-gradient(135deg,#f8fafc,#eaf0f7)}
+.login-card{width:430px;background:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 80px rgba(14,44,73,.18);border-top:7px solid var(--basak)}
+.login-logo{display:flex;justify-content:center;margin-bottom:14px} .login-logo img{max-height:70px;max-width:230px;object-fit:contain}
+.login-asko{display:flex;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)} .login-asko img{height:38px;object-fit:contain}
+.login-card h2{text-align:center;margin:8px 0 8px;color:var(--asko-dark);font-size:22px;line-height:1.35;letter-spacing:.2px}
+.small{font-size:12px;color:var(--muted)} .first-pass{text-align:center;font-weight:700;margin:8px 0 14px}
+.field{margin:13px 0} .field label{display:block;margin-bottom:6px;font-size:12px;font-weight:800;color:#526177;text-transform:uppercase;letter-spacing:.4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ccd7e4;border-radius:12px;padding:12px;background:#fff;outline:none;font-weight:600}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--basak);box-shadow:0 0 0 3px #fee2e2}
+.primary{background:linear-gradient(135deg,var(--basak),var(--basak-dark));color:#fff;border-radius:12px;padding:11px 15px;font-weight:800;box-shadow:0 8px 18px rgba(181,18,27,.15)}
+.secondary{background:linear-gradient(135deg,var(--asko-dark),var(--asko));color:#fff;border-radius:12px;padding:10px 14px;font-weight:800}
+.ghost{background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;font-weight:800}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#7c4a03;padding:10px;border-radius:12px;font-weight:700}
+.app{display:flex;height:100vh;overflow:hidden} .side{width:295px;background:#fff;border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(15,47,77,.07);display:flex;flex-direction:column}
+.brand{background:linear-gradient(135deg,var(--basak),#c92730);color:white;padding:17px;display:flex;align-items:center;gap:12px;border-bottom:5px solid var(--asko)} .brand img{height:42px;background:white;border-radius:9px;padding:4px} .brand b{font-size:18px;letter-spacing:.7px} .brand span{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#ffe4e6;font-weight:700}
+.nav{padding:16px;overflow:auto} .nav button{width:100%;text-align:left;background:#fff;color:#465568;border:1px solid transparent;border-radius:12px;padding:12px 13px;margin:4px 0;font-weight:800}
+.nav button.active{background:linear-gradient(90deg,#fff1f2,#fff);color:var(--basak);border-color:#fee2e2;box-shadow:inset 4px 0 0 var(--basak)} .nav button:hover{background:#f8fafc;border-color:#e5eaf2}
+.content{flex:1;display:flex;flex-direction:column;min-width:0} .top{height:82px;background:linear-gradient(135deg,var(--asko-dark),var(--asko));color:white;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:4px solid var(--basak);box-shadow:0 8px 24px rgba(14,44,73,.2)}
+.top h1{margin:0;font-size:23px;letter-spacing:1px} .top p{margin:4px 0 0;color:#dbeafe;font-weight:700}
+.userbox{display:flex;align-items:center;gap:12px;text-align:right;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:15px;padding:8px 12px} .avatar{width:46px;height:46px;border-radius:50%;background:white;color:var(--basak);font-weight:900;display:flex;align-items:center;justify-content:center;overflow:hidden} .avatar img{width:100%;height:100%;object-fit:cover}
+.page{padding:28px;overflow:auto;height:calc(100vh - 82px)} .title{background:#ffffffb3;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:20px;box-shadow:0 8px 24px rgba(15,47,77,.04)} .title h2{margin:0;color:var(--asko-dark);font-size:27px} .title p{margin:6px 0 0;color:var(--muted);font-weight:600}
+.grid{display:grid;gap:18px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(15,47,77,.06)} .card h3{margin:0 0 12px;color:var(--asko-dark)}
+.pill{display:inline-flex;border-radius:999px;background:#eef3f8;color:#475569;padding:5px 10px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.3px} .redpill{background:#fee2e2;color:var(--basak-dark)} .greenpill{background:#dcfce7;color:#166534}
+.hero-motto{font-size:23px;font-weight:800;color:var(--asko-dark);line-height:1.35;margin:12px 0}
+.stat strong{font-size:34px;display:block;margin-top:8px;color:var(--asko-dark)} .stat p{color:var(--muted);font-weight:600}
+.birthday-list{display:grid;gap:10px;margin-top:12px} .birthday-item{display:flex;justify-content:space-between;align-items:center;background:#fff9fa;border:1px solid #f3d0d4;border-radius:14px;padding:12px} .birthday-item b{display:block} .birthday-item span{font-size:12px;color:var(--muted);font-weight:600} .date-badge{background:#fff;border:1px solid #f0c5ca;border-radius:999px;padding:6px 10px;color:var(--basak-dark);font-weight:900;white-space:nowrap}
+.leader-card{display:flex;align-items:center;gap:15px;background:#f8fafc;border:1px solid #e5edf5;border-radius:16px;padding:15px} .leader-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--basak),var(--basak-dark));color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900} .score-badge{display:inline-flex;background:#f8e7e9;color:var(--basak-dark);border:1px solid #efcbd0;border-radius:999px;padding:7px 11px;margin-top:8px;font-weight:900}
+table{width:100%;border-collapse:collapse;background:white} th,td{border-bottom:1px solid #e5edf5;padding:10px;text-align:left;vertical-align:top} th{background:#f3f6fa;color:#16476f;font-size:12px;text-transform:uppercase;letter-spacing:.3px} tr:hover td{background:#fafcff} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+td input,td select{width:100%;padding:7px;border:1px solid #ccd7e4;border-radius:8px;background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px} .tabs button{border-radius:999px;padding:9px 14px;background:#fff;border:1px solid #cbd5e1;font-weight:800} .tabs button.active{background:var(--basak);color:#fff;border-color:var(--basak)}
+.oplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px} .opcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 20px rgba(15,47,77,.04)} .opcard.clickable{cursor:pointer} .opcard.clickable:hover{transform:translateY(-2px);border-color:var(--basak);box-shadow:0 12px 28px rgba(181,18,27,.12)} .opno{background:var(--basak);color:white;border-radius:10px;padding:6px 10px;font-weight:900;display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.86);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px} .modalbox{background:white;border-radius:20px;max-width:1050px;width:100%;max-height:92vh;overflow:auto} .modalhead{background:linear-gradient(135deg,var(--asko-dark),var(--asko));color:white;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:5px solid var(--basak)} .modalbody{padding:20px}
+.op-image-view img{width:100%;max-height:68vh;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:#f8fafc} .op-image-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.comp-cell{min-width:330px} .comp-row{display:grid;grid-template-columns:minmax(170px,1fr) 88px;gap:10px;align-items:center;margin-bottom:7px} .comp-row b{font-size:12px;line-height:1.25} .comp-row input{width:88px;min-width:88px}
+.print-poly .comp-print div{display:block;margin:3px 0;padding:3px 5px;border-left:3px solid var(--basak);background:#fff7f8}
+.calendar{max-width:1120px} .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px} .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px} .day{min-height:118px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;overflow:auto} .note{font-size:11px;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:4px;margin-top:4px;display:block} .note.pub{background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe}
+.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px} .checkitem{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.logline{display:grid;grid-template-columns:170px 170px 1fr;gap:10px;padding:10px;border-bottom:1px solid #edf1f5} .logline:nth-child(even){background:#fafcff}
+.asko-corner{position:fixed;right:16px;bottom:16px;background:white;border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:0 14px 34px rgba(15,47,77,.13)} .asko-corner img{height:32px}
+@media(max-width:950px){.app{display:block;height:auto}.side{width:100%}.content{height:auto}.page{height:auto;padding:18px}.top{height:auto;padding:16px;align-items:flex-start}.g2,.g3,.g4,.logline{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}.side .nav{display:grid;grid-template-columns:1fr 1fr}}
+@media print{.side,.top,.no-print,.modal,.login,.asko-corner{display:none!important}body{background:white}.app,.content,.page{display:block;height:auto;overflow:visible;padding:0}@page{size:A4 landscape;margin:10mm}}
+
+/* v7 düzeltmeler */
+.empty-state{padding:18px;border:1px dashed #cbd5e1;border-radius:16px;background:#f8fafc;color:#475569;font-weight:700}
+.op-image-view{display:flex;align-items:center;justify-content:center;background:#0f172a;border-radius:18px;padding:18px;min-height:560px}
+.op-image-view img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:14px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.op-image-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding:12px;border-top:1px solid #e2e8f0}
+.spc-limit-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.spc-limit-box div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;text-align:center}
+.spc-limit-box b{display:block;color:#16476f;font-size:18px;margin-top:4px}
+.login-asko{margin-top:14px;text-align:center}
+.login-asko img{max-height:58px;max-width:210px;object-fit:contain}
+@media(max-width:900px){.op-image-view{min-height:360px}.spc-limit-box{grid-template-columns:1fr}}
+
+
+/* v8 eksik tamamlama */
+.userbox{cursor:pointer}
+.userbox:hover{background:rgba(255,255,255,.14)}
+.side-birthdays{margin:10px 14px 16px;padding:13px;border:1px solid #e2e8f0;border-radius:16px;background:linear-gradient(135deg,#fff7f8,#ffffff);box-shadow:0 8px 22px rgba(15,47,77,.05)}
+.side-birthdays h4{margin:0 0 8px;color:#94101a;font-size:14px}
+.side-birthday{font-size:12px;border-top:1px solid #f0d8dc;padding:8px 0;color:#334155}
+.side-birthday b{display:block;color:#172033}
+.dashboard-module{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.module-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;min-height:118px}
+.module-card b{display:block;color:#16476f;margin-bottom:8px;font-size:16px}
+.poly-save-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.poly-save-bar .primary{box-shadow:0 8px 20px rgba(181,18,27,.18)}
+.spc-value-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.spc-value-item{display:flex;gap:7px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.spc-value-item input{width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:8px}
+.profile-grid{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.profile-photo{width:110px;height:110px;border-radius:50%;overflow:hidden;background:#f8fafc;border:3px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#b5121b}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.dashboard-module{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}}
+
+
+/* v9 personel kartları ve yoklama geçmişi */
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.personnel-layout{display:grid;grid-template-columns:330px 1fr;gap:18px}
+.personnel-list{display:grid;gap:8px;max-height:72vh;overflow:auto}
+.person-card-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:11px 12px;text-align:left;color:#334155;font-weight:800}
+.person-card-btn.active,.person-card-btn:hover{border-color:#b5121b;background:#fff7f8;color:#94101a}
+.personnel-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.personnel-form .field{margin:0}
+.personnel-section-title{grid-column:1/-1;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#f3f6fa;color:#16476f;font-weight:900}
+.att-history-list{display:grid;gap:10px;margin-top:14px}
+.att-history-item{display:grid;grid-template-columns:150px repeat(3,1fr) 120px;gap:10px;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.att-history-item b{color:#16476f}
+@media(max-width:1000px){.personnel-layout{grid-template-columns:1fr}.personnel-form{grid-template-columns:1fr}.att-history-item{grid-template-columns:1fr}}
+
+
+/* v10 yazdırma, yoklama kaydet ve personel görsel ekleme */
+.person-photo-box{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+.person-photo-preview{width:112px;height:112px;border-radius:18px;border:2px solid #e2e8f0;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;color:#b5121b;font-size:34px}
+.person-photo-preview img{width:100%;height:100%;object-fit:cover}
+.print-clean button,.print-clean input[type=checkbox]{display:none!important}
+@media print{button,input,select,textarea{display:none!important}.print-text{display:inline!important}}
+
+
+/* v12 giriş ve tek sayfa personel çıktısı */
+.login-card h2 span{display:block;font-size:22px;line-height:1.25;letter-spacing:.6px}
+.login-example{opacity:.58;text-align:center;margin-top:-6px;font-weight:600}
+.personnel-print-card{max-width:720px;margin:0 auto;font-size:12px}
+.personnel-print-head{display:flex;gap:14px;align-items:center;margin-bottom:10px;border-bottom:2px solid #16476f;padding-bottom:8px}
+.personnel-print-head img{width:82px;height:82px;object-fit:cover;border-radius:12px;border:1px solid #cbd5e1}
+.personnel-print-head h3{margin:0;color:#16476f;font-size:19px}
+.personnel-print-card table{font-size:11px;margin-top:6px}
+.personnel-print-card th,.personnel-print-card td{padding:4px 6px}
+@media print{
+  body{margin:8mm!important}
+  .personnel-print-card{page-break-inside:avoid;break-inside:avoid;max-height:260mm;overflow:hidden}
+  .personnel-print-card table{font-size:10.5px}
+  .personnel-print-card th,.personnel-print-card td{padding:3.5px 5px}
+}
+
+
+/* v13 personel tanım kartı tek sayfa yazdırma düzeltmesi */
+.personnel-print-card{
+  width:100%;
+  max-width:185mm;
+  margin:0 auto;
+  font-size:9.2px;
+  line-height:1.12;
+  page-break-inside:avoid;
+  break-inside:avoid;
+}
+.personnel-print-head{
+  display:grid;
+  grid-template-columns:58px 1fr;
+  gap:8px;
+  align-items:center;
+  margin-bottom:5px;
+  border-bottom:1.5px solid #16476f;
+  padding-bottom:5px;
+}
+.personnel-print-head img{
+  width:56px;
+  height:56px;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+}
+.personnel-print-head h3{
+  margin:0 0 2px 0;
+  color:#16476f;
+  font-size:14px;
+  line-height:1.05;
+}
+.personnel-print-card table{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  font-size:8.8px;
+  margin-top:3px;
+}
+.personnel-print-card th{
+  width:39%;
+}
+.personnel-print-card th,.personnel-print-card td{
+  padding:2px 3px;
+  line-height:1.08;
+  vertical-align:top;
+  word-break:break-word;
+}
+@media print{
+  @page{size:A4 portrait;margin:5mm}
+  html,body{width:210mm;min-height:297mm;margin:0!important;padding:0!important}
+  h2{font-size:14px!important;margin:0 0 4px!important;padding-bottom:3px!important}
+  .personnel-print-card{
+    max-width:198mm!important;
+    max-height:282mm!important;
+    overflow:hidden!important;
+    font-size:8.8px!important;
+  }
+  .personnel-print-head{grid-template-columns:52px 1fr!important;margin-bottom:4px!important;padding-bottom:4px!important}
+  .personnel-print-head img{width:50px!important;height:50px!important}
+  .personnel-print-head h3{font-size:13px!important}
+  .personnel-print-card table{font-size:8.4px!important}
+  .personnel-print-card th,.personnel-print-card td{padding:1.8px 2.5px!important}
+}
+
+
+/* v14 doğum günleri ve şık kişi tanım kartı */
+.birthday-page-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.birthday-page-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;box-shadow:0 10px 24px rgba(15,47,77,.05);display:flex;gap:12px;align-items:center}
+.birthday-page-card .cake{font-size:34px;background:#fff7f8;border:1px solid #f2cdd2;border-radius:16px;width:62px;height:62px;display:flex;align-items:center;justify-content:center}
+.birthday-page-card b{display:block;color:#16476f;font-size:16px}
+.birthday-page-card span{display:block;color:#64748b;font-size:13px;margin-top:3px}
+.birthday-page-card .date{margin-left:auto;background:#eef3f8;color:#16476f;font-weight:900;border-radius:14px;padding:8px 10px;text-align:center}
+.personnel-print-card.pretty{
+  width:100%;max-width:190mm;margin:0 auto;border:1.5px solid #16476f;border-radius:10px;overflow:hidden;
+  font-family:Segoe UI,Arial,sans-serif;color:#1f2937;background:white;
+}
+.personnel-print-top{
+  display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;
+  background:linear-gradient(135deg,#16476f,#0f2f4d);color:#fff;padding:10px 12px;border-bottom:4px solid #b5121b;
+}
+.personnel-print-photo{width:72px;height:72px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#fff;display:flex;align-items:center;justify-content:center;color:#b5121b;font-weight:900;font-size:28px}
+.personnel-print-photo img{width:100%;height:100%;object-fit:cover}
+.personnel-print-top h3{margin:0;font-size:18px;line-height:1.05;color:#fff}
+.personnel-print-top .sub{font-size:11px;opacity:.95;margin-top:3px}
+.personnel-print-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px 10px 10px}
+.personnel-print-field{display:grid;grid-template-columns:42% 58%;border-bottom:1px solid #e2e8f0;min-height:22px}
+.personnel-print-field:nth-child(odd){border-right:1px solid #e2e8f0}
+.personnel-print-field label{font-weight:800;color:#16476f;background:#f7fafc;padding:5px 6px;font-size:9.6px}
+.personnel-print-field span{padding:5px 6px;font-size:9.6px;word-break:break-word}
+.personnel-print-footer{display:flex;justify-content:space-between;gap:12px;border-top:1.5px solid #e2e8f0;padding:8px 10px;color:#64748b;font-size:9px}
+@media print{
+  @page{size:A4 portrait;margin:6mm}
+  .personnel-print-card.pretty{max-width:196mm!important;page-break-inside:avoid;break-inside:avoid}
+  .personnel-print-top{grid-template-columns:66px 1fr!important;padding:8px 10px!important}
+  .personnel-print-photo{width:62px!important;height:62px!important}
+  .personnel-print-top h3{font-size:16px!important}
+  .personnel-print-grid{padding:6px 8px 8px!important}
+  .personnel-print-field{min-height:20px!important}
+  .personnel-print-field label,.personnel-print-field span{font-size:8.8px!important;padding:3.8px 5px!important}
+  .personnel-print-footer{font-size:8px!important;padding:6px 8px!important}
+}
+
+
+/* v15 personel sayfası açılma düzeltmesi */
+.system-user-note{padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;font-size:12px;margin-top:10px}
+
+
+/* v17 istek güncellemeleri */
+.birthday-page-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.birthday-tile{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff,#f7fbff);border:1px solid #e2e8f0;border-radius:22px;padding:18px;box-shadow:0 12px 26px rgba(15,47,77,.07)}
+.birthday-tile:before{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:rgba(181,18,27,.08)}
+.birthday-tile .bd-top{display:flex;align-items:center;gap:12px}
+.birthday-tile .bd-icon{width:54px;height:54px;border-radius:18px;background:#fff7f8;border:1px solid #f1cbd0;display:flex;align-items:center;justify-content:center;font-size:28px}
+.birthday-tile h3{margin:0;color:#16476f;font-size:17px}
+.birthday-tile p{margin:4px 0 0;color:#64748b}
+.birthday-tile .bd-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.birthday-tile .bd-date{font-size:22px;font-weight:900;color:#b5121b}
+.birthday-tile .bd-left{background:#eef3f8;color:#16476f;padding:7px 10px;border-radius:999px;font-weight:800}
+.time-value-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
+.time-value-item{display:flex;gap:7px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.time-value-item input{width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:8px}
+
+
+/* v18 düzeltmeleri */
+.birthday-tile{cursor:pointer;transition:.18s}
+.birthday-tile:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(15,47,77,.12);border-color:#b5121b}
+.poly-print-report{font-family:Segoe UI,Arial,sans-serif;color:#1f2937}
+.poly-print-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;border-bottom:4px solid #b5121b;padding-bottom:10px;margin-bottom:12px}
+.poly-print-head h2{margin:0;color:#16476f;font-size:20px}
+.poly-print-head p{margin:4px 0 0;color:#64748b;font-size:11px}
+.poly-print-meta{font-size:10px;text-align:right;color:#334155}
+.poly-print-table{width:100%;border-collapse:collapse;font-size:9px;table-layout:fixed}
+.poly-print-table th{background:#16476f;color:white;padding:5px 4px;border:1px solid #cbd5e1;text-align:left}
+.poly-print-table td{padding:4px;border:1px solid #dbe3ee;vertical-align:top;word-break:break-word}
+.poly-print-table tbody tr:nth-child(even){background:#f8fafc}
+.poly-score{font-weight:900;color:#b5121b}
+.poly-comp-list{display:grid;gap:2px}
+.poly-comp-list div{background:#fff7f8;border-left:3px solid #b5121b;padding:2px 4px;border-radius:4px;font-size:8.2px}
+@media print{
+  .poly-print-head h2{font-size:17px!important}
+  .poly-print-table{font-size:7.8px!important}
+  .poly-print-table th,.poly-print-table td{padding:3px!important}
+  .poly-comp-list div{font-size:7.2px!important;padding:1.5px 3px!important}
+}
+
+
+/* v19 işlem süreleri yazdırma ölçüm listesi */
+.ts-print-values{display:grid;gap:3px}
+.ts-print-values div{display:block;padding:2px 0;border-bottom:1px dotted #cbd5e1;white-space:nowrap}
+
+
+/* v22 doğum günü toplu liste ve yaş */
+.birth-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.birth-summary .mini-stat{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(15,47,77,.04)}
+.birth-summary b{display:block;color:#16476f;font-size:24px;margin-top:4px}
+.birth-table-card{margin-top:18px}
+.birth-table-card table td,.birth-table-card table th{vertical-align:middle}
+.age-badge{display:inline-block;background:#fff7f8;color:#b5121b;border:1px solid #f0c8ce;border-radius:999px;padding:5px 10px;font-weight:900}
+.bd-age{font-weight:900;color:#b5121b;margin-top:5px}
+.bd-age span{background:#fff7f8;border:1px solid #f0c8ce;border-radius:999px;padding:5px 9px;display:inline-block}
+
+
+/* v27 dashboard refresh */
+.dash-layout{display:grid;gap:18px}
+.hero-card{display:grid;grid-template-columns:1.25fr .95fr;gap:18px}
+.hero-main{padding:22px 24px;background:linear-gradient(135deg,#fff,#f8fbff);border:1px solid #dbe6f3;border-radius:24px;box-shadow:0 14px 32px rgba(15,47,77,.06)}
+.hero-main h2{margin:0 0 6px 0;color:#163b63;font-size:30px}
+.hero-main p{margin:0;color:#667085}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-pill{background:#fff;border:1px solid #dbe6f3;color:#163b63;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.hero-side{display:grid;gap:14px}
+.motto-card,.leader-card{padding:18px;background:#fff;border:1px solid #e4ebf4;border-radius:22px;box-shadow:0 12px 30px rgba(15,47,77,.05)}
+.motto-card textarea{min-height:98px}
+.leader-name{font-size:22px;font-weight:900;color:#16476f}
+.leader-sub{color:#667085;margin-top:4px}
+.leader-score{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff7f8;border:1px solid #f2cbd0;color:#b5121b;font-weight:900;margin-top:10px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.metric-card{background:#fff;border:1px solid #e4ebf4;border-radius:22px;padding:18px;box-shadow:0 12px 28px rgba(15,47,77,.05);position:relative;overflow:hidden}
+.metric-card::after{content:'';position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(181,18,27,.08),transparent 65%)}
+.metric-card.blue::after{background:radial-gradient(circle,rgba(22,71,111,.11),transparent 65%)}
+.metric-card.green::after{background:radial-gradient(circle,rgba(21,128,61,.12),transparent 65%)}
+.metric-card.amber::after{background:radial-gradient(circle,rgba(180,83,9,.12),transparent 65%)}
+.metric-label{font-size:13px;color:#667085;font-weight:700;margin-bottom:10px}
+.metric-value{font-size:30px;line-height:1;font-weight:900;color:#163b63}
+.metric-sub{margin-top:8px;color:#667085;font-size:13px}
+.metric-value.red{color:#b5121b}.metric-value.green{color:#15803d}.metric-value.blue{color:#16476f}.metric-value.amber{color:#b45309}
+.improve-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.improve-card{background:#fff;border:1px solid #e4ebf4;border-radius:22px;padding:18px;box-shadow:0 12px 28px rgba(15,47,77,.05)}
+.improve-card h3{margin:0 0 6px 0;color:#163b63}
+.improve-card p{margin:0 0 14px 0;color:#667085}
+.improve-table{width:100%;border-collapse:collapse;font-size:14px}
+.improve-table th,.improve-table td{border:1px solid #e4ebf4;padding:10px 8px;text-align:center}
+.improve-table th{background:#16476f;color:#fff}
+.improve-table td:first-child,.improve-table th:first-child{text-align:left;font-weight:800}
+.improve-table tbody tr:nth-child(even){background:#f8fbff}
+.improve-note{margin-top:10px;color:#667085;font-size:12px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-chart{border:1px solid #e4ebf4;border-radius:18px;padding:12px;background:linear-gradient(180deg,#fff,#fbfdff)}
+.mini-chart h4{margin:0 0 6px 0;color:#163b63;font-size:14px}
+.spark{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px;padding-top:8px}
+.spark-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.spark-bar{width:100%;max-width:34px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#29b5f6,#1684c4)}
+.spark-line{position:relative}
+.spark-label{font-size:11px;color:#667085;font-weight:700}
+.spark-val{font-size:11px;color:#163b63;font-weight:800}
+.spark-legend{font-size:12px;color:#667085;margin-top:6px}
+.dash-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.quick-card{background:#fff;border:1px solid #e4ebf4;border-radius:22px;padding:18px;box-shadow:0 12px 28px rgba(15,47,77,.05)}
+.quick-list{display:grid;gap:10px;margin-top:12px}
+.quick-item{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:#f8fbff;border:1px solid #e4ebf4}
+.quick-item b{color:#163b63}
+.quick-item span{color:#667085;font-size:13px}
+@media(max-width:1200px){.metric-grid{grid-template-columns:repeat(2,1fr)}.improve-wrap,.dash-bottom,.hero-card,.chart-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.metric-grid{grid-template-columns:1fr}.hero-main h2{font-size:24px}}
+
+
+/* v28 dashboard refinements */
+.leader-visual{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center}
+.leader-badge{width:86px;height:86px;border-radius:24px;background:linear-gradient(135deg,#b5121b,#d32a32);display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;box-shadow:0 12px 28px rgba(181,18,27,.28)}
+.leader-meta{display:grid;gap:6px}
+.leader-title{font-size:13px;color:#667085;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.leader-name{font-size:26px;font-weight:900;color:#0f2f4d;line-height:1.1}
+.leader-sub{font-size:15px;color:#667085}
+.leader-score{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff7f8;border:1px solid #f2cbd0;color:#b5121b;font-weight:900;margin-top:4px}
+.metric-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric-card.red .metric-value{color:#b5121b}
+.improve-table th{background:#16476f!important;color:#fff}
+.improve-table tbody tr:nth-child(even){background:#f5f9fd}
+.improve-card p.tight{margin-bottom:10px}
+.chart-grid.redcharts .mini-chart{background:linear-gradient(180deg,#fff,#fff8f8)}
+.chart-grid.redcharts .mini-chart h4{margin-bottom:10px}
+.spark-wrap{position:relative;height:190px}
+.spark{position:absolute;left:0;right:0;bottom:0;height:170px;display:flex;align-items:flex-end;gap:14px;padding:0 10px 0 10px;z-index:2}
+.spark-col{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.spark-bar{width:100%;max-width:38px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,#d92b34,#b5121b)!important;box-shadow:0 8px 18px rgba(181,18,27,.24)}
+.spark-line-svg{position:absolute;inset:10px 8px 28px 8px;overflow:visible;z-index:3;pointer-events:none}
+.spark-line-svg polyline{fill:none;stroke:#b5121b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.spark-line-svg circle{fill:#fff;stroke:#b5121b;stroke-width:2.5}
+.spark-val{font-size:12px;color:#0f2f4d;font-weight:900}
+.spark-label{font-size:11px;color:#667085;font-weight:800}
+
+
+/* v29 dashboard kurumsal grafik ve motto */
+.dash-layout{gap:20px}
+.hero-card{grid-template-columns:1fr 1fr!important;align-items:stretch}
+.motto-panel{background:#fff;border:1px solid #dbe6f3;border-radius:24px;padding:22px;box-shadow:0 14px 32px rgba(15,47,77,.06)}
+.motto-panel h3{margin:0 0 12px 0;color:#16476f;font-size:22px}
+.motto-panel textarea{min-height:118px;font-size:20px;font-weight:800;color:#0f2f4d;line-height:1.35;background:#f8fbff;border:1px solid #cfdceb}
+.motto-panel .primary{margin-top:10px}
+.leader-card.formal{background:linear-gradient(135deg,#ffffff,#f8fbff);border:1px solid #dbe6f3}
+.leader-visual{grid-template-columns:94px 1fr!important}
+.leader-badge{width:94px!important;height:94px!important;border-radius:26px!important;background:linear-gradient(135deg,#16476f,#0e2c49)!important;box-shadow:0 12px 28px rgba(22,71,111,.25)!important}
+.leader-title{color:#b5121b!important}
+.leader-name{font-size:28px!important;color:#0e2c49!important}
+.leader-sub{font-size:15px!important}
+.leader-score{background:#fff7f8!important;color:#b5121b!important}
+.improve-wrap.formal{grid-template-columns:.95fr 1.35fr!important;align-items:start}
+.improve-card.official{border:1px solid #cfdceb;box-shadow:0 14px 32px rgba(15,47,77,.06)}
+.improve-card.official h3{color:#0e2c49;font-size:20px}
+.improve-table{font-size:13.5px}
+.improve-table th{background:#16476f!important;color:#fff!important}
+.improve-table td{background:#fff}
+.improve-table tbody tr:nth-child(even) td{background:#f5f9fd}
+.official-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.official-chart{background:#fff;border:1px solid #dbe6f3;border-radius:18px;padding:14px;box-shadow:0 8px 22px rgba(15,47,77,.04)}
+.official-chart h4{margin:0 0 8px 0;color:#0e2c49;font-size:15px;text-align:center}
+.official-chart svg{width:100%;height:210px;display:block;background:linear-gradient(180deg,#ffffff,#fbfdff);border-radius:12px;border:1px solid #edf2f7}
+.axis-line{stroke:#16476f;stroke-width:1.4}
+.grid-line{stroke:#dbe6f3;stroke-width:1}
+.chart-bar{fill:#b5121b;opacity:.88}
+.chart-line{fill:none;stroke:#b5121b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{fill:#fff;stroke:#b5121b;stroke-width:2.4}
+.chart-label{fill:#334155;font-size:10px;font-weight:700}
+.chart-year{fill:#16476f;font-size:10px;font-weight:800}
+.chart-title-small{fill:#64748b;font-size:9px}
+@media(max-width:1200px){.hero-card,.improve-wrap.formal{grid-template-columns:1fr!important}.official-chart-grid{grid-template-columns:1fr}}
+
+
+/* v30 motto ve grafik netlik düzeni */
+.motto-panel{background:linear-gradient(135deg,#ffffff,#f8fbff)!important}
+.motto-quote{font-size:27px;font-weight:900;color:#0e2c49;line-height:1.25;margin:8px 0 16px 0;letter-spacing:.01em}
+.motto-quote:before{content:'“';color:#b5121b;font-size:42px;line-height:0;vertical-align:-10px;margin-right:3px}
+.motto-quote:after{content:'”';color:#b5121b;font-size:42px;line-height:0;vertical-align:-10px;margin-left:3px}
+.motto-panel textarea{min-height:78px!important;font-size:15px!important;font-weight:700!important;color:#0f2f4d!important;background:#fff!important}
+.motto-edit-label{font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px;text-transform:uppercase;letter-spacing:.03em}
+.official-chart{padding:16px!important;border-color:#cfdceb!important}
+.official-chart h4{font-size:16px!important;color:#0e2c49!important;border-bottom:1px solid #e5edf6;padding-bottom:8px;margin-bottom:10px!important}
+.official-chart svg{height:250px!important;border:1px solid #dbe6f3!important;background:#fff!important}
+.chart-year{fill:#0e2c49!important;font-size:12px!important;font-weight:900!important}
+.chart-label{fill:#0f2f4d!important;font-size:11px!important;font-weight:900!important}
+.chart-title-small{fill:#64748b!important;font-size:10px!important;font-weight:700!important}
+.chart-bar{fill:#b5121b!important;opacity:.9!important}
+.chart-line{stroke:#8f0e16!important;stroke-width:3.6!important}
+.axis-line{stroke:#16476f!important;stroke-width:1.6!important}
+.grid-line{stroke:#e4ebf4!important;stroke-width:1!important}
+
+
+/* v31 ana sayfa kompakt düzen */
+.dash-layout{gap:14px!important}
+.motto-strip{background:linear-gradient(135deg,#ffffff,#f8fbff);border:1px solid #dbe6f3;border-radius:20px;padding:14px 18px;box-shadow:0 10px 24px rgba(15,47,77,.05)}
+.motto-strip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.motto-strip h3{margin:0;color:#16476f;font-size:18px}
+.motto-quote{font-size:21px!important;font-weight:800!important;color:#12395d!important;line-height:1.18!important;margin:4px 0 10px 0!important;letter-spacing:0!important}
+.motto-quote:before,.motto-quote:after{font-size:31px!important;color:#b5121b!important;vertical-align:-7px!important}
+.motto-strip textarea{min-height:44px!important;font-size:14px!important;font-weight:600!important;line-height:1.25!important;background:#fff!important}
+.motto-strip .field{margin:4px 0 0 0}
+.motto-strip .primary{padding:8px 14px!important;margin-top:6px!important}
+.top-row-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.top-row-grid .metric-card{min-height:128px;padding:15px!important}
+.top-row-grid .metric-value{font-size:27px!important}
+.top-row-grid .metric-label{margin-bottom:8px!important}
+.top-row-grid .metric-sub{font-size:12px!important;line-height:1.25!important}
+.leader-mini{background:#fff;border:1px solid #dbe6f3;border-radius:22px;padding:15px;box-shadow:0 12px 28px rgba(15,47,77,.05);position:relative;overflow:hidden}
+.leader-mini:after{content:'';position:absolute;right:-34px;top:-34px;width:115px;height:115px;border-radius:50%;background:rgba(22,71,111,.09)}
+.leader-mini .leader-visual{display:grid;grid-template-columns:62px 1fr!important;gap:12px!important;align-items:center}
+.leader-mini .leader-badge{width:62px!important;height:62px!important;border-radius:18px!important;font-size:29px!important;background:linear-gradient(135deg,#16476f,#0e2c49)!important;box-shadow:0 8px 18px rgba(22,71,111,.22)!important}
+.leader-mini .leader-title{font-size:11px!important;color:#b5121b!important;font-weight:900!important}
+.leader-mini .leader-name{font-size:17px!important;color:#0e2c49!important;line-height:1.12!important}
+.leader-mini .leader-sub{font-size:12px!important;color:#667085!important;margin-top:2px!important}
+.leader-mini .leader-score{font-size:12px!important;padding:5px 8px!important;margin-top:5px!important}
+.improve-wrap.formal{grid-template-columns:.88fr 1.42fr!important;gap:14px!important}
+.improve-card.official{padding:15px!important;border-radius:20px!important}
+.improve-card.official h3{font-size:18px!important;margin-bottom:10px!important}
+.official-chart-grid{gap:12px!important}
+.official-chart{padding:11px!important;border-radius:16px!important}
+.official-chart h4{font-size:14px!important;margin-bottom:7px!important;padding-bottom:6px!important}
+.official-chart svg{height:220px!important}
+.improve-table th,.improve-table td{padding:8px 6px!important;font-size:12.5px!important}
+@media(max-width:1200px){.top-row-grid,.improve-wrap.formal{grid-template-columns:1fr 1fr!important}.official-chart-grid{grid-template-columns:1fr!important}}
+@media(max-width:800px){.top-row-grid,.improve-wrap.formal{grid-template-columns:1fr!important}.motto-strip-head{display:block}}
+
+
+/* v32 dashboard istenen yerleşim */
+.motto-strip{padding:10px 16px!important;border-radius:18px!important}
+.motto-strip-head{margin-bottom:2px!important}
+.motto-strip h3{font-size:16px!important}
+.motto-quote{font-size:19px!important;margin:2px 0 7px 0!important;line-height:1.12!important}
+.motto-quote:before,.motto-quote:after{font-size:27px!important;vertical-align:-6px!important}
+.motto-strip textarea{min-height:38px!important;font-size:13px!important}
+.motto-strip .primary{padding:7px 12px!important;font-size:13px!important;margin-top:4px!important}
+.dash-middle{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+.left-stack{display:grid;gap:12px}
+.left-stack .metric-card,.left-stack .leader-mini{min-height:auto!important;padding:14px!important}
+.left-stack .metric-value{font-size:26px!important}
+.left-stack .metric-label{font-size:12.5px!important;margin-bottom:7px!important}
+.left-stack .metric-sub{font-size:11.8px!important;margin-top:6px!important}
+.left-stack .leader-visual{grid-template-columns:56px 1fr!important}
+.left-stack .leader-badge{width:56px!important;height:56px!important;font-size:26px!important;border-radius:16px!important}
+.left-stack .leader-name{font-size:16px!important}
+.left-stack .leader-title{font-size:10.5px!important}
+.left-stack .leader-sub{font-size:11.5px!important}
+.left-stack .leader-score{font-size:11.5px!important;padding:4px 8px!important}
+.table-side{height:100%}
+.table-side .improve-table th,.table-side .improve-table td{padding:10px 8px!important;font-size:13px!important}
+.bottom-chart-full{background:#fff;border:1px solid #cfdceb;border-radius:20px;padding:14px;box-shadow:0 14px 32px rgba(15,47,77,.06)}
+.bottom-chart-full h3{margin:0 0 12px;color:#0e2c49;font-size:18px}
+.official-chart-grid.one-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.official-chart-grid.one-row .official-chart{padding:9px!important}
+.official-chart-grid.one-row .official-chart svg{height:205px!important}
+.official-chart-grid.one-row .official-chart h4{font-size:13.5px!important}
+@media(max-width:1300px){.dash-middle{grid-template-columns:320px 1fr}.official-chart-grid.one-row{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:900px){.dash-middle{grid-template-columns:1fr}.official-chart-grid.one-row{grid-template-columns:1fr!important}}
+
+
+/* v34 orta alan 2x2 kart düzeni */
+.dash-layout{gap:12px!important}
+.motto-strip{padding:8px 14px!important;border-radius:16px!important}
+.motto-strip-head{margin-bottom:0!important}
+.motto-strip h3{font-size:15px!important}
+.motto-quote{font-size:18px!important;margin:1px 0 5px 0!important;line-height:1.08!important}
+.motto-quote:before,.motto-quote:after{font-size:24px!important;vertical-align:-5px!important}
+.motto-strip textarea{min-height:34px!important;font-size:12.5px!important;padding:7px 10px!important}
+.motto-strip .primary{padding:6px 11px!important;font-size:12.5px!important;margin-top:3px!important}
+.dash-middle{grid-template-columns:520px 1fr!important;gap:14px!important}
+.left-stack{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.left-stack .metric-card,.left-stack .leader-mini{min-height:136px!important;padding:16px!important}
+.left-stack .metric-value{font-size:30px!important}
+.left-stack .metric-label{font-size:13px!important;margin-bottom:9px!important}
+.left-stack .metric-sub{font-size:12.3px!important;line-height:1.25!important}
+.left-stack .leader-visual{grid-template-columns:62px 1fr!important;gap:12px!important}
+.left-stack .leader-badge{width:62px!important;height:62px!important;font-size:28px!important;border-radius:17px!important}
+.left-stack .leader-name{font-size:17px!important;line-height:1.08!important}
+.left-stack .leader-title{font-size:10.5px!important}
+.left-stack .leader-sub{font-size:12px!important}
+.left-stack .leader-score{font-size:11.8px!important;padding:5px 8px!important}
+.table-side{padding:16px!important}
+.table-side h3{font-size:17px!important;margin-bottom:9px!important}
+.table-side .improve-table th,.table-side .improve-table td{padding:9px 7px!important;font-size:12.8px!important}
+.table-side .improve-note{font-size:11.5px!important;margin-top:8px!important}
+.bottom-chart-full{padding:12px!important;border-radius:18px!important}
+.bottom-chart-full h3{font-size:17px!important;margin-bottom:9px!important}
+.official-chart-grid.one-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.official-chart-grid.one-row .official-chart{padding:8px!important;border-radius:14px!important}
+.official-chart-grid.one-row .official-chart h4{font-size:13px!important;margin-bottom:5px!important;padding-bottom:5px!important}
+.official-chart-grid.one-row .official-chart svg{height:190px!important}
+@media(max-width:1350px){.dash-middle{grid-template-columns:470px 1fr!important}.left-stack .metric-card,.left-stack .leader-mini{min-height:128px!important}.official-chart-grid.one-row{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:950px){.dash-middle{grid-template-columns:1fr!important}.left-stack{grid-template-columns:1fr 1fr!important}.official-chart-grid.one-row{grid-template-columns:1fr!important}}
+@media(max-width:650px){.left-stack{grid-template-columns:1fr!important}}
+
+
+/* v35 lokal sürüm ve son yerleşim */
+.dash-middle{grid-template-columns:1.35fr .85fr!important;gap:14px!important}
+.left-stack{grid-template-columns:1fr 1fr!important;gap:14px!important}
+.left-stack .metric-card,.left-stack .leader-mini{min-height:150px!important;padding:18px!important}
+.left-stack .metric-value{font-size:34px!important}
+.left-stack .metric-label{font-size:13.5px!important}
+.left-stack .metric-sub{font-size:12.8px!important}
+.left-stack .leader-badge{width:68px!important;height:68px!important;font-size:30px!important}
+.left-stack .leader-name{font-size:18px!important}
+.table-side{padding:14px!important}
+.table-side h3{font-size:16px!important}
+.table-side .improve-table th,.table-side .improve-table td{padding:8px 5px!important;font-size:12px!important}
+.bottom-chart-full h3{font-size:17px!important}
+.official-chart-grid.one-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+@media(max-width:1300px){.dash-middle{grid-template-columns:1fr!important}.official-chart-grid.one-row{grid-template-columns:repeat(2,1fr)!important}}
+
+
+/* v36 düzeltmeler */
+.personnel-print-card.pretty{max-width:188mm!important;border-radius:8px!important}
+.personnel-print-top{grid-template-columns:58px 1fr!important;padding:6px 9px!important;border-bottom:3px solid #b5121b!important}
+.personnel-print-photo{width:54px!important;height:54px!important;border-radius:9px!important}
+.personnel-print-top h3{font-size:15px!important;margin-bottom:2px!important}
+.personnel-print-top .sub{font-size:9.5px!important;margin-top:1px!important}
+.personnel-print-grid{grid-template-columns:1fr 1fr!important;padding:5px 7px!important}
+.personnel-print-field{min-height:17px!important;grid-template-columns:40% 60%!important}
+.personnel-print-field label,.personnel-print-field span{font-size:8.2px!important;padding:2.8px 4px!important;line-height:1.12!important}
+.personnel-print-footer{font-size:7.6px!important;padding:4px 7px!important}
+@media print{@page{size:A4 portrait;margin:7mm!important}.personnel-print-card.pretty{transform:none!important;max-height:none!important}.personnel-print-grid{padding:5px 7px!important}.personnel-print-field{min-height:16px!important}}
+.birth-table-card{margin-top:0!important}
+
+
+/* v37 polivalans lideri yönlendirme */
+.clickable-leader{cursor:pointer;transition:.18s ease}
+.clickable-leader:hover{transform:translateY(-2px);border-color:#16476f!important;box-shadow:0 16px 34px rgba(22,71,111,.14)!important}
+.clickable-leader .leader-title::after{content:'  →';color:#16476f;font-weight:900}
+
+
+/* v38 eksik sayfa ve çıktı düzeltmeleri */
+.personnel-print-card.pretty{max-width:188mm!important;border-radius:8px!important}
+.personnel-print-top{grid-template-columns:58px 1fr!important;padding:6px 9px!important;border-bottom:3px solid #b5121b!important}
+.personnel-print-photo{width:54px!important;height:54px!important;border-radius:9px!important}
+.personnel-print-top h3{font-size:15px!important;margin-bottom:2px!important}
+.personnel-print-top .sub{font-size:9.5px!important;margin-top:1px!important}
+.personnel-print-grid{grid-template-columns:1fr 1fr!important;padding:5px 7px!important}
+.personnel-print-field{min-height:17px!important;grid-template-columns:40% 60%!important}
+.personnel-print-field label,.personnel-print-field span{font-size:8.2px!important;padding:2.8px 4px!important;line-height:1.12!important}
+.personnel-print-footer{font-size:7.6px!important;padding:4px 7px!important}
+@media print{@page{size:A4 portrait;margin:7mm!important}.personnel-print-card.pretty{transform:none!important;max-height:none!important}}
+.birth-table-card{margin-top:0!important}
+
+
+/* v39 dashboard kart yönlendirme ve polivalans düzenleme */
+.clickable-metric{cursor:pointer;transition:.18s ease}
+.clickable-metric:hover{transform:translateY(-2px);border-color:#16476f!important;box-shadow:0 16px 34px rgba(22,71,111,.14)!important}
+
+
+/* v47 polivalans geçmiş grafiği ve isim düzeni */
+.poly-history-svg{width:100%;height:240px;background:#fff;border:1px solid #dbe6f3;border-radius:16px;margin:10px 0}
+.poly-history-svg line{stroke:#b8c7d9;stroke-width:1.2}
+.poly-history-svg .grid{stroke:#eef3f8}
+.poly-history-svg polyline{fill:none;stroke:#16476f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.poly-history-svg circle{fill:#b5121b;stroke:#fff;stroke-width:2}
+.poly-history-svg text{font-size:10px;fill:#344054;font-weight:700}
+.history-head{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#polyHistoryBox .tablewrap{max-height:260px;overflow:auto}
+.clickable-leader,.clickable-metric{cursor:pointer}
+
+
+/* v48 polivalans toplam puan grafiği */
+.poly-score-note{font-size:12px;color:#475467;background:#f8fbff;border:1px solid #dbe6f3;border-radius:12px;padding:8px 10px;margin:10px 0 6px 0}
+.poly-history-svg.total-score{height:260px}
+.poly-history-svg.total-score polyline{stroke-width:3.5;stroke:#b5121b}
+
+
+/* v49 polivalans genel + yeterlilik bazlı grafikler */
+.poly-chart-title{font-size:16px;font-weight:900;color:#16476f;margin:14px 0 6px 0}
+.poly-chart-subtitle{font-size:13px;font-weight:900;color:#0e2c49;margin:8px 0 4px 0}
+.poly-comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.poly-comp-chart{background:#fff;border:1px solid #dbe6f3;border-radius:16px;padding:10px}
+.poly-history-svg.comp-score{height:205px;margin:4px 0 0 0}
+.poly-history-svg.comp-score polyline{stroke:#16476f;stroke-width:3}
+.poly-history-svg.comp-score circle{fill:#16476f;stroke:#ffffff;stroke-width:2}
+@media(max-width:1000px){.poly-comp-grid{grid-template-columns:1fr}}
+
+
+/* v50 polivalans grafik kaydet/yazdır ve oturum davranışı */
+.history-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.history-actions .primary,.history-actions .ghost{padding:8px 12px;font-size:12px}
+@media(max-width:850px){.history-head{display:block}.history-actions{justify-content:flex-start;margin-top:8px}}
+
+
+/* v53 veri girişi sağlamlaştırma */
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(22,71,111,.18);border-color:#16476f!important;box-shadow:0 0 0 2px rgba(181,18,27,.08)}
+input::placeholder{color:#98a2b3}
+
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login">
+  <div id="loginCard" class="login-card">
+    <div class="login-logo"><img src="basak-logo.png" alt="Başak Traktör"></div>
+    <h2><span>MEKANİK MONTAJ</span><span>HAT DENGELEME SİSTEMİ</span></h2>
+    <p class="small first-pass">İlk giriş için şifreniz Sicil Numaranızdır.</p><p class="small login-example">Örnek: Sicil <b>P2344</b> ise ilk şifre <b>P2344</b>.</p>
+    <div id="loginErr" class="warn hide">Hatalı sicil no veya şifre.</div>
+    <form onsubmit="login(event)">
+      <div class="field"><label>Sicil No</label><input id="sicil" placeholder="Örn:P2344" required></div>
+      <div class="field"><label>Şifre</label><input id="sifre" type="password" required></div>
+      <button class="primary" style="width:100%">Giriş Yap</button>
+    </form>
+    <button class="ghost" style="width:100%;margin-top:10px" onclick="forgot()">Şifremi Unuttum</button>
+    <p class="small" style="text-align:center;margin-top:18px">Bu Karar Destek Sistemi Endüstri Mühendisi <b>Feyza Dilara KUTUKIZ</b> tarafından tasarlanmış ve geliştirilmiştir.</p>
+    <div class="login-asko"><img src="asko-logo.png" alt="ASKO"></div>
+  </div>
+  <div id="resetCard" class="login-card hide"><h2>İlk Giriş Şifre Değişikliği</h2><p>Güvenliğiniz için yeni şifre belirleyiniz.</p><form onsubmit="savePass(event)"><div class="field"><label>Yeni Şifre</label><input id="newPass1" type="password" required></div><div class="field"><label>Yeni Şifre Tekrar</label><input id="newPass2" type="password" required></div><button class="primary" style="width:100%">Şifreyi Kaydet</button></form></div>
+</div>
+<div id="app" class="app hide">
+  <aside class="side no-print"><div class="brand"><img src="basak-logo.png"><div><b>BAŞAK TRAKTÖR</b><br><span>Hat Dengeleme Sistemi</span></div></div><div class="nav">
+    <button id="nav-dashboard" onclick="show('dashboard')">Ana Sayfa</button><button id="nav-time" onclick="show('time')">İşlem Süreleri</button><button id="nav-ops" onclick="show('ops')">Operasyon Sayfaları</button><button id="nav-poly" onclick="show('poly')">Polivalans Matrisi</button><button id="nav-spc" onclick="show('spc')">SPC</button><button id="nav-rework" onclick="show('rework')">Rework</button><button id="nav-att" onclick="show('att')">Yoklama</button><button id="nav-notes" onclick="show('notes')">Notlarım</button><button id="nav-personnel" onclick="show('personnel')">Personeller</button><button id="nav-birthdays" onclick="show('birthdays')">Doğum Günleri</button><button id="nav-logs" class="adminOnly hide" onclick="show('logs')">Kayıtlar</button>
+  </div></aside>
+  <main class="content"><header class="top no-print"><div><h1 id="topTitle">ANA SAYFA</h1><p>Hoş geldiniz, <span id="hello"></span>.</p></div><div class="userbox" onclick="openProfile()" title="Profil bilgilerini aç"><div id="who"></div><div id="avatar" class="avatar"></div></div></header><section class="page">
+    <div id="tab-dashboard" class="tab"><div id="dash"></div></div>
+    <div id="tab-time" class="tab hide"><div class="title"><h2>İşlem Süreleri</h2><p>Ölçüm tarihi, personel, bölüm ve operasyon seçilerek kayıt alınır.</p></div><div id="timeWrap"></div></div>
+    <div id="tab-ops" class="tab hide"><div class="title"><h2>Operasyon Sayfaları</h2><p>Operasyon grubunu seçip OP kartlarına tıklayabilirsiniz.</p></div><div id="opsMenu"></div></div>
+    <div id="tab-poly" class="tab hide"><div class="title"><h2>Polivalans Matrisi</h2><p>Pozisyon ve deneyim otomatik; ana yeterlilikler manuel girilir.</p></div><div id="polyWrap"></div></div>
+    <div id="tab-spc" class="tab hide"><div class="title"><h2>SPC Kalite Kontrol</h2><p>Grafik, değer tablosu, Cp ve Cpk hesaplaması.</p></div><div id="spcWrap"></div></div>
+    <div id="tab-rework" class="tab hide"><div class="title"><h2>Rework & Hata Analizi</h2><p>Tanımla, sonradan işlem/süre gir ve takip et.</p></div><div id="reworkWrap"></div></div>
+    <div id="tab-att" class="tab hide"><div class="title"><h2>Yoklama</h2><p>26 kişilik kadro: operatör, formen, yönetici ve mühendislik kullanıcıları.</p></div><div id="attWrap"></div></div>
+    <div id="tab-notes" class="tab hide"><div class="title"><h2>Notlarım & Takvim</h2><p>Aynı güne birden fazla not eklenebilir; herkese açık notlarda yazan kişi görünür.</p></div><div id="notesWrap"></div></div>
+    <div id="tab-personnel" class="tab hide"><div class="title"><h2>Personeller</h2><p>Personel tanım kartları ve yeni kişi tanımlama alanı.</p></div><div id="personnelWrap"></div></div>
+    <div id="tab-birthdays" class="tab hide"><div class="title"><h2>Doğum Günleri</h2><p>Personel doğum günleri bugünden itibaren sıralı olarak listelenir.</p></div><div id="birthdaysWrap"></div></div>
+    <div id="tab-logs" class="tab hide"><div class="title"><h2>Sistem Kayıtları</h2><p>Sadece sistem yöneticisi görebilir.</p></div><div id="logsWrap"></div></div>
+  </section></main><div class="asko-corner no-print"><img src="asko-logo.png"></div>
+</div>
+<div id="noteModal" class="modal hide"><div class="modalbox"><div class="modalhead"><h3 id="noteDate">Tarih</h3><button class="ghost" onclick="$('noteModal').classList.add('hide')">Kapat</button></div><div class="modalbody"><div id="noteExisting"></div><div class="field"><label>Yeni Not</label><textarea id="noteText" rows="3"></textarea></div><label><input type="checkbox" id="notePublic"> Herkese açık yap</label><br><br><button class="primary" onclick="saveNote()">Notu Ekle</button></div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore-compat.js"></script>
+<script>
+const DATA = {"USERS": [{"sicil": "P2344", "name": "Feyza Dilara KUTUKIZ", "role": "Sistem Yöneticisi", "dept": "Yönetim", "admin": true, "photo": "dilara.jpeg"}, {"sicil": "P5254", "name": "Eren Zabun", "role": "Makine Mühendisi", "dept": "Mekanik Montaj", "admin": false}, {"sicil": "P2754", "name": "Alp Temel", "role": "Metod Mühendisi", "dept": "Mekanik Montaj", "admin": false}, {"sicil": "P6767", "name": "Null", "role": "Sistem Gözlemcisi", "dept": "Sistem", "admin": false}], "WORKERS": [{"sicil": "P1644", "name": "MAHMUT SADOĞLU", "dept": "Mekanik Montaj", "title": "Formen", "role": "Formen", "hireDate": "", "competencies": []}, {"sicil": "P4444", "name": "OSMAN SERDAROĞLU", "dept": "Mekanik Montaj", "title": "Formen", "role": "Formen", "hireDate": "", "competencies": []}, {"sicil": "P0562", "name": "YAHYA KILIÇ", "dept": "Depo", "title": "Operatör", "job": "DEPO POSTABAŞI", "pozScore": 50.0, "expScore": 100.0, "hireDate": "29/02/2016", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 90.0}, {"name": "KANBAN", "score": 90.0}, {"name": "SET ARABASI", "score": 90.0}, {"name": "FORKLİFT", "score": 100.0}], "skillScore": 92.5, "total": 242.5, "role": "Operatör"}, {"sicil": "P1456", "name": "AHMET KEMAL ŞİMŞEK", "dept": "Depo", "title": "Operatör", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "17/10/2022", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 75.0}, {"name": "KANBAN", "score": 80.0}, {"name": "SET ARABASI", "score": 30.0}, {"name": "FORKLİFT", "score": 85.0}], "skillScore": 67.5, "total": 97.5, "role": "Operatör"}, {"sicil": "P1602", "name": "HASAN IŞIK", "dept": "Depo", "title": "Operatör", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 88.0}, {"name": "KANBAN", "score": 90.0}, {"name": "SET ARABASI", "score": 90.0}, {"name": "FORKLİFT", "score": 0.0}], "skillScore": 67.0, "total": 97.0, "role": "Operatör"}, {"sicil": "P1896", "name": "İSMAİL BİCAN", "dept": "Depo", "title": "Operatör", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 70.0}, {"name": "KANBAN", "score": 100.0}, {"name": "SET ARABASI", "score": 50.0}, {"name": "FORKLİFT", "score": 85.0}], "skillScore": 76.25, "total": 106.25, "role": "Operatör"}, {"sicil": "P1898", "name": "ZİYA DURMUŞ", "dept": "Depo", "title": "Operatör", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 85.0}, {"name": "KANBAN", "score": 30.0}, {"name": "SET ARABASI", "score": 70.0}, {"name": "FORKLİFT", "score": 0.0}], "skillScore": 46.25, "total": 76.25, "role": "Operatör"}, {"sicil": "P1116", "name": "ENGİN KAYABAY", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA POSTABAŞI", "pozScore": 50.0, "expScore": 40.0, "hireDate": "2021-07-05", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 50.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 50.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 50.0}, {"name": "HİDROLİK GÖVDE", "score": 75.0}, {"name": "İTHAL AKTARMA", "score": 75.0}], "skillScore": 72.22, "total": 162.22, "role": "Operatör"}, {"sicil": "P1632", "name": "ÖZKAN BOZDEMİR", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-12", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 0.0}, {"name": "FREN GÖVDESİ", "score": 0.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 90.0}, {"name": "İTHAL AKTARMA", "score": 100.0}], "skillScore": 26.67, "total": 56.67, "role": "Operatör"}, {"sicil": "P1516", "name": "KUBİLAY KALLANCI", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-12-26", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 100.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 50.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 100.0}, {"name": "ARA GÖVDE", "score": 75.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 47.22, "total": 77.22, "role": "Operatör"}, {"sicil": "P1690", "name": "SERHAT DEMİRYANDI", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-07-03", "competencies": [{"name": "DİFERANSİYEL", "score": 90.0}, {"name": "ŞANZIMAN", "score": 25.0}, {"name": "AKS KOVANI", "score": 75.0}, {"name": "FREN GÖVDESİ", "score": 85.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 75.0}, {"name": "ARA GÖVDE", "score": 75.0}, {"name": "TEST", "score": 85.0}, {"name": "HİDROLİK GÖVDE", "score": 50.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 62.22, "total": 82.22, "role": "Operatör"}, {"sicil": "P1375", "name": "ERDEM İRİS", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-08-24", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 0.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 27.78, "total": 57.78, "role": "Operatör"}, {"sicil": "P1921", "name": "SİNAN ŞAHİN", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2024-05-02", "competencies": [{"name": "DİFERANSİYEL", "score": 50.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 90.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 0.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 26.67, "total": 46.67, "role": "Operatör"}, {"sicil": "P1603", "name": "ŞERAFETTİN ÖZDEMİR", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-03", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 45.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 100.0}, {"name": "ARA GÖVDE", "score": 90.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 75.0}, {"name": "İTHAL AKTARMA", "score": 100.0}], "skillScore": 78.89, "total": 108.89, "role": "Operatör"}, {"sicil": "P1633", "name": "OKAN KARA", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-12", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 88.0}, {"name": "AKS KOVANI", "score": 50.0}, {"name": "FREN GÖVDESİ", "score": 50.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 75.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 34.78, "total": 64.78, "role": "Operatör"}, {"sicil": "P1664", "name": "TUGAY KILIÇ", "dept": "Aktarma", "title": "Operatör", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-05-25", "competencies": [{"name": "DİFERANSİYEL", "score": 75.0}, {"name": "ŞANZIMAN", "score": 50.0}, {"name": "AKS KOVANI", "score": 25.0}, {"name": "FREN GÖVDESİ", "score": 25.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 25.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 22.22, "total": 42.22, "role": "Operatör"}, {"sicil": "P1834", "name": "FETTTULLAH İS", "dept": "Motor", "title": "Operatör", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-10-09", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 50.0}, {"name": "Piston & Ara Karter", "score": 100.0}, {"name": "Silindir Kapak", "score": 100.0}, {"name": "Pompa & Enjektör & Turbo", "score": 100.0}, {"name": "Bremze", "score": 25.0}, {"name": "İthal Motor", "score": 0.0}], "skillScore": 62.5, "total": 82.5, "role": "Operatör"}, {"sicil": "P1442", "name": "FEHMİ KARA", "dept": "Motor", "title": "Operatör", "job": "MOTOR MONTAJ POSTABAŞI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-09-26", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 85.0}, {"name": "Piston & Ara Karter", "score": 90.0}, {"name": "Silindir Kapak", "score": 90.0}, {"name": "Pompa & Enjektör & Turbo", "score": 90.0}, {"name": "Bremze", "score": 0.0}, {"name": "İthal Motor", "score": 75.0}], "skillScore": 71.67, "total": 101.67, "role": "Operatör"}, {"sicil": "P1808", "name": "NEVZAT KAYMAK", "dept": "Motor", "title": "Operatör", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-09-25", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 75.0}, {"name": "Piston & Ara Karter", "score": 50.0}, {"name": "Silindir Kapak", "score": 75.0}, {"name": "Pompa & Enjektör & Turbo", "score": 50.0}, {"name": "Bremze", "score": 100.0}, {"name": "İthal Motor", "score": 100.0}], "skillScore": 75.0, "total": 95.0, "role": "Operatör"}, {"sicil": "P2060", "name": "BURAK ASLAN", "dept": "Motor", "title": "Operatör", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 0.0, "hireDate": "2025-06-16", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 75.0}, {"name": "Piston & Ara Karter", "score": 75.0}, {"name": "Silindir Kapak", "score": 75.0}, {"name": "Pompa & Enjektör & Turbo", "score": 75.0}, {"name": "Bremze", "score": 50.0}, {"name": "İthal Motor", "score": 25.0}], "skillScore": 62.5, "total": 62.5, "role": "Operatör"}, {"sicil": "P1552", "name": "ERDEM BİLGİN", "dept": "Ön Aks", "title": "Operatör", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 30.0, "hireDate": "01/02/2023", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 85.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 90.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 90.0}], "skillScore": 86.67, "total": 116.67, "role": "Operatör"}, {"sicil": "P1543", "name": "CELAL BULUT", "dept": "Ön Aks", "title": "Operatör", "job": "MOTOR MONTAJ POSTABAŞI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "01/02/2023", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 85.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 90.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 90.0}], "skillScore": 86.67, "total": 116.67, "role": "Operatör"}, {"sicil": "P0936", "name": "HALİL İBRAHİM DENİZHAN", "dept": "Ön Aks", "title": "Operatör", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-02-20", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 75.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 85.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 85.0}], "skillScore": 83.33, "total": 113.33, "role": "Operatör"}], "POLY_INIT": [{"sicil": "P0562", "name": "Yahya Kiliç", "dept": "Depo", "title": "POSTABAŞI", "job": "DEPO POSTABAŞI", "pozScore": 50.0, "expScore": 100.0, "hireDate": "29/02/2016", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 90.0}, {"name": "KANBAN", "score": 90.0}, {"name": "SET ARABASI", "score": 90.0}, {"name": "FORKLİFT", "score": 100.0}], "skillScore": 92.5, "total": 242.5}, {"sicil": "P1456", "name": "Ahmet Kemal Şi̇mşek", "dept": "Depo", "title": "İŞÇİ", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "17/10/2022", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 75.0}, {"name": "KANBAN", "score": 80.0}, {"name": "SET ARABASI", "score": 30.0}, {"name": "FORKLİFT", "score": 85.0}], "skillScore": 67.5, "total": 97.5}, {"sicil": "P1602", "name": "Hasan Işik", "dept": "Depo", "title": "İŞÇİ", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 88.0}, {"name": "KANBAN", "score": 90.0}, {"name": "SET ARABASI", "score": 90.0}, {"name": "FORKLİFT", "score": 0.0}], "skillScore": 67.0, "total": 97.0}, {"sicil": "P1896", "name": "İsmai̇l Bi̇can", "dept": "Depo", "title": "İŞÇİ", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 70.0}, {"name": "KANBAN", "score": 100.0}, {"name": "SET ARABASI", "score": 50.0}, {"name": "FORKLİFT", "score": 85.0}], "skillScore": 76.25, "total": 106.25}, {"sicil": "P1898", "name": "Zi̇ya Durmuş", "dept": "Depo", "title": "İŞÇİ", "job": "DEPO ÇALIŞANI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "03/04/2023", "competencies": [{"name": "ÜRÜN YERLEŞTİRME", "score": 85.0}, {"name": "KANBAN", "score": 30.0}, {"name": "SET ARABASI", "score": 70.0}, {"name": "FORKLİFT", "score": 0.0}], "skillScore": 46.25, "total": 76.25}, {"sicil": "P1116", "name": "Engi̇n Kayabay", "dept": "Aktarma", "title": "POSTABAŞI", "job": "MOTOR AKTARMA POSTABAŞI", "pozScore": 50.0, "expScore": 40.0, "hireDate": "2021-07-05", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 50.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 50.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 50.0}, {"name": "HİDROLİK GÖVDE", "score": 75.0}, {"name": "İTHAL AKTARMA", "score": 75.0}], "skillScore": 72.22, "total": 162.22}, {"sicil": "P1632", "name": "Özkan Bozdemi̇r", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-12", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 0.0}, {"name": "FREN GÖVDESİ", "score": 0.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 90.0}, {"name": "İTHAL AKTARMA", "score": 100.0}], "skillScore": 26.67, "total": 56.67}, {"sicil": "P1516", "name": "Kubi̇lay Kallanci", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-12-26", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 100.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 50.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 100.0}, {"name": "ARA GÖVDE", "score": 75.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 47.22, "total": 77.22}, {"sicil": "P1690", "name": "Serhat Demi̇ryandi", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-07-03", "competencies": [{"name": "DİFERANSİYEL", "score": 90.0}, {"name": "ŞANZIMAN", "score": 25.0}, {"name": "AKS KOVANI", "score": 75.0}, {"name": "FREN GÖVDESİ", "score": 85.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 75.0}, {"name": "ARA GÖVDE", "score": 75.0}, {"name": "TEST", "score": 85.0}, {"name": "HİDROLİK GÖVDE", "score": 50.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 62.22, "total": 82.22}, {"sicil": "P1375", "name": "Erdem İri̇s", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-08-24", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 0.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 27.78, "total": 57.78}, {"sicil": "P1921", "name": "Si̇nan Şahi̇n", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2024-05-02", "competencies": [{"name": "DİFERANSİYEL", "score": 50.0}, {"name": "ŞANZIMAN", "score": 0.0}, {"name": "AKS KOVANI", "score": 90.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 0.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 26.67, "total": 46.67}, {"sicil": "P1603", "name": "Şerafetti̇n Özdemi̇r", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-03", "competencies": [{"name": "DİFERANSİYEL", "score": 100.0}, {"name": "ŞANZIMAN", "score": 45.0}, {"name": "AKS KOVANI", "score": 100.0}, {"name": "FREN GÖVDESİ", "score": 100.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 100.0}, {"name": "ARA GÖVDE", "score": 90.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 75.0}, {"name": "İTHAL AKTARMA", "score": 100.0}], "skillScore": 78.89, "total": 108.89}, {"sicil": "P1633", "name": "Okan Kara", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-04-12", "competencies": [{"name": "DİFERANSİYEL", "score": 0.0}, {"name": "ŞANZIMAN", "score": 88.0}, {"name": "AKS KOVANI", "score": 50.0}, {"name": "FREN GÖVDESİ", "score": 50.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 75.0}, {"name": "ARA GÖVDE", "score": 50.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 34.78, "total": 64.78}, {"sicil": "P1664", "name": "Tugay Kiliç", "dept": "Aktarma", "title": "İŞÇİ", "job": "MOTOR AKTARMA OPERATÖR", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-05-25", "competencies": [{"name": "DİFERANSİYEL", "score": 75.0}, {"name": "ŞANZIMAN", "score": 50.0}, {"name": "AKS KOVANI", "score": 25.0}, {"name": "FREN GÖVDESİ", "score": 25.0}, {"name": "VİTES ÇERÇEVESİ & GÖBEĞİ", "score": 0.0}, {"name": "ARA GÖVDE", "score": 25.0}, {"name": "TEST", "score": 0.0}, {"name": "HİDROLİK GÖVDE", "score": 0.0}, {"name": "İTHAL AKTARMA", "score": 0.0}], "skillScore": 22.22, "total": 42.22}, {"sicil": "P1834", "name": "Fetttullah İs", "dept": "Motor", "title": "İŞÇİ", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-10-09", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 50.0}, {"name": "Piston & Ara Karter", "score": 100.0}, {"name": "Silindir Kapak", "score": 100.0}, {"name": "Pompa & Enjektör & Turbo", "score": 100.0}, {"name": "Bremze", "score": 25.0}, {"name": "İthal Motor", "score": 0.0}], "skillScore": 62.5, "total": 82.5}, {"sicil": "P1442", "name": "Fehmi̇ Kara", "dept": "Motor", "title": "İŞÇİ", "job": "MOTOR MONTAJ POSTABAŞI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2022-09-26", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 85.0}, {"name": "Piston & Ara Karter", "score": 90.0}, {"name": "Silindir Kapak", "score": 90.0}, {"name": "Pompa & Enjektör & Turbo", "score": 90.0}, {"name": "Bremze", "score": 0.0}, {"name": "İthal Motor", "score": 75.0}], "skillScore": 71.67, "total": 101.67}, {"sicil": "P1808", "name": "Nevzat Kaymak", "dept": "Motor", "title": "İŞÇİ", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 20.0, "hireDate": "2023-09-25", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 75.0}, {"name": "Piston & Ara Karter", "score": 50.0}, {"name": "Silindir Kapak", "score": 75.0}, {"name": "Pompa & Enjektör & Turbo", "score": 50.0}, {"name": "Bremze", "score": 100.0}, {"name": "İthal Motor", "score": 100.0}], "skillScore": 75.0, "total": 95.0}, {"sicil": "P2060", "name": "Burak Aslan", "dept": "Motor", "title": "İŞÇİ", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 0.0, "hireDate": "2025-06-16", "competencies": [{"name": "Blok & Krank & Ön Dişli", "score": 75.0}, {"name": "Piston & Ara Karter", "score": 75.0}, {"name": "Silindir Kapak", "score": 75.0}, {"name": "Pompa & Enjektör & Turbo", "score": 75.0}, {"name": "Bremze", "score": 50.0}, {"name": "İthal Motor", "score": 25.0}], "skillScore": 62.5, "total": 62.5}, {"sicil": "P1552", "name": "Erdem Bi̇lgi̇n", "dept": "Ön Aks", "title": "İŞÇİ", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 30.0, "hireDate": "01/02/2023", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 85.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 90.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 90.0}], "skillScore": 86.67, "total": 116.67}, {"sicil": "P1543", "name": "Celal Bulut", "dept": "Ön Aks", "title": "İŞÇİ", "job": "MOTOR MONTAJ POSTABAŞI", "pozScore": 0.0, "expScore": 30.0, "hireDate": "01/02/2023", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 85.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 90.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 90.0}], "skillScore": 86.67, "total": 116.67}, {"sicil": "P0936", "name": "Hali̇l İbrahi̇m Deni̇zhan", "dept": "Ön Aks", "title": "İŞÇİ", "job": "MOTOR MONTAJ OPERATÖRÜ", "pozScore": 0.0, "expScore": 30.0, "hireDate": "2023-02-20", "competencies": [{"name": "istavroz Hazırlık Ve Montajı", "score": 75.0}, {"name": "Diferansiyel Hazırlık Ve Montajı", "score": 85.0}, {"name": "Ön Aks Hazırlık Ve Montajı", "score": 85.0}, {"name": "Direksiyon Başı \nHazırlık Ve Montajı", "score": 85.0}, {"name": "Planet Hazırlık Ve Montajı", "score": 85.0}, {"name": "Test Hazırlık Ve Montajı", "score": 85.0}], "skillScore": 83.33, "total": 113.33}, {"sicil": "P5254", "name": "Eren Zabun", "dept": "Aktarma", "title": "Mühendis", "job": "Sistem Kullanıcısı", "pozScore": 50, "expScore": 40, "hireDate": "", "competencies": [{"name": "DİFERANSİYEL", "score": 80}, {"name": "ŞANZIMAN", "score": 80}, {"name": "TEST", "score": 75}], "skillScore": 78.33, "total": 168.33}, {"sicil": "P2754", "name": "Alp Temel", "dept": "Ön Aks", "title": "Mühendis", "job": "Sistem Kullanıcısı", "pozScore": 50, "expScore": 40, "hireDate": "", "competencies": [{"name": "Ön Aks Hazırlık Ve Montajı", "score": 85}, {"name": "Planet Hazırlık Ve Montajı", "score": 80}, {"name": "Test Hazırlık Ve Montajı", "score": 80}], "skillScore": 81.67, "total": 171.67}], "OPERATIONS": {"737 Aktarma": [{"no": 10, "name": "Diferansiyel Gövde Hazırlık"}, {"no": 20, "name": "Diferansiyel Gövde Burç Ve Keçe Çakma"}, {"no": 30, "name": "4x4 Hazırlık"}, {"no": 40, "name": "4x4 Montaj"}, {"no": 50, "name": "Ön Kapak Hazırlık ve Montaj"}, {"no": 60, "name": "Mahruti Hazırlık"}, {"no": 70, "name": "Mahruti Montaj"}, {"no": 80, "name": "İstavroz Ön Hazırlık"}, {"no": 90, "name": "İstavroz Montajı"}, {"no": 100, "name": "Kilitleme İşlemleri"}, {"no": 110, "name": "Vites Çataları Hazırlık"}, {"no": 120, "name": "Vites Çataları Montajı"}, {"no": 130, "name": "Piston Kapağı Montajı"}, {"no": 140, "name": "Büyük Kapak Hazırlık"}, {"no": 150, "name": "Küçük Kapak Hazırlık"}, {"no": 160, "name": "Fren Mekanizmaları Montajı"}, {"no": 170, "name": "Fren Silindiri Montajı"}, {"no": 180, "name": "Ara Dişli ve Mil Montajı"}, {"no": 190, "name": "PTO Devir Dişlileri ve Kapak Montajı"}, {"no": 200, "name": "Vites Kolları ve Çatal Gövdesine Montajı"}, {"no": 210, "name": "Hız Kutusu Hazırlık ve Montajı"}, {"no": 220, "name": "Ana ve Üst Grup Milinin Plakaya Montajı"}, {"no": 230, "name": "Creeper Dişli ve Milinin Montajı"}, {"no": 240, "name": "Kilit Desteği Braketi Montajı"}, {"no": 250, "name": "Çatal Ayarı"}, {"no": 260, "name": "Kuyruk Mil Montajı"}, {"no": 270, "name": "Ara Gövde Hazırlık"}, {"no": 280, "name": "Kuyruk Mil Dişlileri ve Çatalının Birleştirilmesi"}, {"no": 290, "name": "Debriyaj Göbeği ve Geri Vites Montajı"}, {"no": 300, "name": "Çift ve PTO Devir Dişli Montajı"}, {"no": 310, "name": "Geri Vites Montajı"}, {"no": 320, "name": "PTO Vites Çatalı ve Priz Direk Mil Montajı"}, {"no": 330, "name": "Ek Ara Gövde Montajı"}, {"no": 340, "name": "Ek Ara Gövde ve Ara Gövde Montajı"}, {"no": 350, "name": "Vn-Vs Dişli Ön Montaj"}, {"no": 360, "name": "Vn-Vs Avare Dişlisi Ön Montajı"}, {"no": 370, "name": "Vn-Vn Dişli ve Kapak Montajı"}, {"no": 380, "name": "Sürüngen Vites Dişlisi Montajı"}, {"no": 390, "name": "Vites Kulesi Hazırlık ve Montajı"}, {"no": 400, "name": "Transaxe Birleştirme Montajı"}, {"no": 410, "name": "Planet Dişli Toplaması"}, {"no": 420, "name": "Planet Taşıyıcı Toplanması"}, {"no": 430, "name": "Hız Sensörü Yağ Gösterge Çubuğu ve Mıknatıslı Tapa Takımı"}, {"no": 440, "name": "Braket Montajı"}, {"no": 450, "name": "Emiş Borusu Montajı"}, {"no": 460, "name": "Hidrolik Basınç Filtresi Montajı"}, {"no": 470, "name": "Hidrolik Monifold Montajı ve Borulaması"}, {"no": 480, "name": "Debriyaj Ayırma Mili ve Çatalı Montajı"}, {"no": 490, "name": "Kovan Montajı"}], "Ön Aks": [{"no": 10, "name": "İstavroz hazırlık ve montajı"}, {"no": 20, "name": "Diferansiyel hazırlık ve montajı"}, {"no": 30, "name": "Ön aks hazırlık ve montajı"}, {"no": 40, "name": "Direksiyon başı hazırlık ve montajı"}, {"no": 50, "name": "Planet hazırlık ve montajı"}, {"no": 60, "name": "Test hazırlık ve montajı"}], "Borulama": [{"no": 10, "name": "Emiş borusu montajı"}, {"no": 20, "name": "Hidrolik basınç filtresi montajı"}, {"no": 30, "name": "Hidrolik monifold montajı ve borulaması"}, {"no": 40, "name": "Yağ borusu bağlantı kontrolü"}, {"no": 50, "name": "Kaçak kontrolü"}], "337 Aktarma": [{"no": 10, "name": "Gövde hazırlık"}, {"no": 20, "name": "Mahruti hazırlık"}, {"no": 30, "name": "Şanzıman montajı"}, {"no": 40, "name": "Fren gövdesi montajı"}, {"no": 50, "name": "Hidrolik gövde montajı"}, {"no": 60, "name": "Test ve final kontrol"}], "Aktarma-Borulama": [{"no": 10, "name": "Aktarma boru hazırlığı"}, {"no": 20, "name": "Rekor bağlantıları"}, {"no": 30, "name": "Hidrolik boru güzergâh kontrolü"}, {"no": 40, "name": "Torklama ve işaretleme"}, {"no": 50, "name": "Sızdırmazlık kontrolü"}], "Motor": [{"no": 10, "name": "Motor ön hazırlık"}, {"no": 20, "name": "Motor bağlantı kontrolleri"}, {"no": 30, "name": "Motor montaj hattına alma"}]}, "REWORK_INIT": [{"id": 3, "model": "-", "chassis": "NRNSCCCB7T1001183", "date": "2026-04-01", "duration": 60, "error": "PTO ÇALIŞMIYOR", "action": "05900730234 ÖZEL CİVATANIN DELİĞİ KAPALI OLDUĞU İÇİN DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 4, "model": "-", "chassis": "NRN6AAAA0S1000189", "date": "2026-04-01", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 5, "model": "-", "chassis": "NRN6AAAA0S1000199", "date": "2026-04-01", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 6, "model": "-", "chassis": "NRN6AAAA0S1000208", "date": "2026-04-02", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 7, "model": "-", "chassis": "NRN6AAAA0S1000197", "date": "2026-04-02", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 8, "model": "-", "chassis": "NRN6AAAA0S100014", "date": "2026-04-02", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 9, "model": "-", "chassis": "NRN6AAAA0S100036", "date": "2026-04-03", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 10, "model": "-", "chassis": "NRN6AAAA0S100023", "date": "2026-04-03", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 11, "model": "-", "chassis": "NRNSBBBA0T1001299", "date": "2026-04-07", "duration": 120, "error": "İLERİ GERİ KOLU HAREKET ETMİYOR", "action": "KİLİT MEKANİZMASI İPTAL EDİLDİ.", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 12, "model": "-", "chassis": "NRNSCCCB5T1001177", "date": "2026-04-09", "duration": 120, "error": "PTO ÇALIŞMIYOR", "action": "SLENOİD DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 13, "model": "-", "chassis": "NRN7DAAB5T1000007", "date": "2026-04-14", "duration": 360, "error": "ARA GÖVDEDEN SES GELİYOR", "action": "BASKI BALATA VE PRİZDİREK MİLİ DEĞİŞTİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 14, "model": "-", "chassis": "NRNSCCCB5T1001010", "date": "2026-04-15", "duration": 120, "error": "PTO TAM KAPATMIYOR", "action": "PTO SİLİNDİRİ DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 15, "model": "-", "chassis": "NRNSBBBA4T1001306", "date": "2026-04-16", "duration": 60, "error": "YAĞ FİLTRE BORUSUNDA KAÇAK VAR", "action": "YAĞ FİLTRE BORUSU DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 16, "model": "-", "chassis": "NRN7DAAB5T1000107", "date": "2026-04-16", "duration": 180, "error": "KOMPRESÖR BORUSUNDA YAĞ KAÇAĞI VAR", "action": "REKOR DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 17, "model": "-", "chassis": "NRNVDBAA1T1000008", "date": "2026-04-20", "duration": 30, "error": "YAĞ KAÇAĞI VAR", "action": "CONTA DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 18, "model": "-", "chassis": "NRNSCCCB5T1001194", "date": "2026-04-20", "duration": 120, "error": "DÖRT ÇEKERDEN ÇIKMIYOR", "action": "", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 19, "model": "-", "chassis": "NRNSCCCB4T1001168", "date": "2026-04-20", "duration": 30, "error": "TRAKTÖR ÇALIŞMIYOR", "action": "İLERİ GERİ MÜŞÜRÜ DEĞİŞTİRİLDİ.", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 20, "model": "-", "chassis": "NRN6AAAAXT1000225", "date": "2026-04-20", "duration": 60, "error": "BİJON TORKLANMIYOR", "action": "BİJON DEĞİŞTİRİLDİ.", "dept": "ÖN AKS", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 21, "model": "-", "chassis": "NRNSBBBA6T1001310", "date": "2026-04-21", "duration": 60, "error": "İLERİ GERİ KOLU HAREKET ETMİYOR", "action": "KİLİT MEKANİZMASI DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 22, "model": "-", "chassis": "NRNBBBBA0R1000520", "date": "2026-04-21", "duration": 360, "error": "DİREKSİYON ZOR DÖNÜYOR", "action": "TAHRİK KUTUSU, DİREKSİYON SİLİNDİRİ DEĞİŞTİRİLDİ", "dept": "ÖN AKS", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 23, "model": "-", "chassis": "NRNSBBBA1T1001313", "date": "2026-04-24", "duration": 60, "error": "PTO KAPANMIYOR", "action": "AYAR YAPILDI", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 24, "model": "-", "chassis": "NRNSCCCB8T1001190", "date": "2026-04-27", "duration": 60, "error": "BEYİNDEN YAĞ KAÇAĞI VAR", "action": "CONTA DEĞİŞTİRİLDİ", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 25, "model": "-", "chassis": "NRNSCCCB0T1001217", "date": "2026-04-28", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 26, "model": "-", "chassis": "NRNSCCCB0T1001153", "date": "2026-04-28", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 27, "model": "-", "chassis": "NRNSCCCB0T1001181", "date": "2026-04-28", "duration": 120, "error": "TAHRİK KUTUSU KAPAĞI VE YAĞ BORUSU İÇİN YAPILAN MDF", "action": "YENİ SEVİYE KAPAK VE BORU TAKILDI", "dept": "Diğer", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 28, "model": "-", "chassis": "NRNSCCCB1T1001189", "date": "2026-04-29", "duration": 120, "error": "BEYAZ DUMAN ATIYOR", "action": "Mazot deposunda su kontrolü yapıldı ve filtre değiştirildi. Enjektörler kontrol edildi. Arıza devam ettiği için servis çağırıldı. Servis incelemesi sonrasında motorun burada yapılamayacağı için istanbul’a gönderilmesini istedi.", "dept": "MOTOR", "source": "Geçmiş Kayıt", "status": "Bekliyor"}, {"id": 29, "model": "-", "chassis": "NRN5CCCE5T1000120", "date": "2026-04-29", "duration": 120, "error": "PTO TAM KAPATMIYOR", "action": "PTO SİLİNDİRİ DEĞİŞTİRİLDİ(ÇİNDEN SATIN ALINAN PTO SİLİNDİR TAKILDI)", "dept": "AKTARMA", "source": "Geçmiş Kayıt", "status": "Bekliyor"}], "SPC_TYPES": ["Mahruti Diferansiyel Ayarı", "Mahruti Dönme Direnci", "Ayna Dişli Boşluğu", "Planet Gövdesi", "Aks Kovanı Keçesi Boşluk Mesafe Ölçüleri"]};
+const PERSONNEL_CARDS={"P2344": {"tc": "10538774960", "passport": "", "fullName": "FEYZA DİLARA KUTUKIZ", "birthDate": "04/10/2003", "birthPlace": "MALATYA/BATTALGAZİ", "gender": "KADIN", "blood": "ARH+", "address": "KEMALPAŞA MAH. 6.CAD.", "phone": "0537 834 83 69", "email": "FDİLARAKUTUKİZ@GMAİL.COM", "personnelCode": "P2344", "hireDate": "16-02-2026", "department": "MEKANİK MONTAJ", "position": "ENDÜSTRİ MÜHENDİSİ", "branch": "", "company": "BAŞAK TRAKTÖR", "workType": "TAM ZAMANLI", "photo": "dilara.jpeg"}, "P5254": {"tc": "", "passport": "", "fullName": "Eren Zabun", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P5254", "hireDate": "", "department": "Mekanik Montaj", "position": "Makine Mühendisi", "branch": "", "company": "", "workType": ""}, "P2754": {"tc": "", "passport": "", "fullName": "Alp Temel", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P2754", "hireDate": "", "department": "Mekanik Montaj", "position": "Metod Mühendisi", "branch": "", "company": "", "workType": ""}, "P1644": {"tc": "", "passport": "", "fullName": "MAHMUT SADOĞLU", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1644", "hireDate": "", "department": "Mekanik Montaj", "position": "Formen", "branch": "", "company": "", "workType": ""}, "P4444": {"tc": "", "passport": "", "fullName": "OSMAN SERDAROĞLU", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P4444", "hireDate": "", "department": "Mekanik Montaj", "position": "Formen", "branch": "", "company": "", "workType": ""}, "P0562": {"tc": "", "passport": "", "fullName": "YAHYA KILIÇ", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P0562", "hireDate": "29/02/2016", "department": "Depo", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1456": {"tc": "", "passport": "", "fullName": "AHMET KEMAL ŞİMŞEK", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1456", "hireDate": "17/10/2022", "department": "Depo", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1602": {"tc": "", "passport": "", "fullName": "HASAN IŞIK", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1602", "hireDate": "03/04/2023", "department": "Depo", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1896": {"tc": "", "passport": "", "fullName": "İSMAİL BİCAN", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1896", "hireDate": "03/04/2023", "department": "Depo", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1898": {"tc": "", "passport": "", "fullName": "ZİYA DURMUŞ", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1898", "hireDate": "03/04/2023", "department": "Depo", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1116": {"tc": "", "passport": "", "fullName": "ENGİN KAYABAY", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1116", "hireDate": "2021-07-05", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1632": {"tc": "", "passport": "", "fullName": "ÖZKAN BOZDEMİR", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1632", "hireDate": "2023-04-12", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1516": {"tc": "", "passport": "", "fullName": "KUBİLAY KALLANCI", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1516", "hireDate": "2022-12-26", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1690": {"tc": "", "passport": "", "fullName": "SERHAT DEMİRYANDI", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1690", "hireDate": "2023-07-03", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1375": {"tc": "", "passport": "", "fullName": "ERDEM İRİS", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1375", "hireDate": "2022-08-24", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1921": {"tc": "", "passport": "", "fullName": "SİNAN ŞAHİN", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1921", "hireDate": "2024-05-02", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1603": {"tc": "", "passport": "", "fullName": "ŞERAFETTİN ÖZDEMİR", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1603", "hireDate": "2023-04-03", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1633": {"tc": "", "passport": "", "fullName": "OKAN KARA", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1633", "hireDate": "2023-04-12", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1664": {"tc": "", "passport": "", "fullName": "TUGAY KILIÇ", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1664", "hireDate": "2023-05-25", "department": "Aktarma", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1834": {"tc": "", "passport": "", "fullName": "FETTTULLAH İS", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1834", "hireDate": "2023-10-09", "department": "Motor", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1442": {"tc": "", "passport": "", "fullName": "FEHMİ KARA", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1442", "hireDate": "2022-09-26", "department": "Motor", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1808": {"tc": "", "passport": "", "fullName": "NEVZAT KAYMAK", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1808", "hireDate": "2023-09-25", "department": "Motor", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P2060": {"tc": "", "passport": "", "fullName": "BURAK ASLAN", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P2060", "hireDate": "2025-06-16", "department": "Motor", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1552": {"tc": "", "passport": "", "fullName": "ERDEM BİLGİN", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1552", "hireDate": "01/02/2023", "department": "Ön Aks", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P1543": {"tc": "", "passport": "", "fullName": "CELAL BULUT", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P1543", "hireDate": "01/02/2023", "department": "Ön Aks", "position": "Operatör", "branch": "", "company": "", "workType": ""}, "P0936": {"tc": "", "passport": "", "fullName": "HALİL İBRAHİM DENİZHAN", "birthDate": "", "birthPlace": "", "gender": "", "blood": "", "address": "", "phone": "", "email": "", "personnelCode": "P0936", "hireDate": "2023-02-20", "department": "Ön Aks", "position": "Operatör", "branch": "", "company": "", "workType": ""}};
+const USERS=DATA.USERS, WORKERS=DATA.WORKERS, OPERATIONS=DATA.OPERATIONS, REWORK_INIT=DATA.REWORK_INIT, SPC_TYPES=DATA.SPC_TYPES;
+const SPC_LIMITS={
+  "Mahruti Diferansiyel Ayarı": {"lcl":0.15,"ucl":0.25,"ideal":0.20,"unit":"mm"},
+  "Mahruti Dönme Direnci": {"lcl":0.5,"ucl":2.0,"ideal":1.25,"unit":"Nm"},
+  "Ayna Dişli Boşluğu": {"lcl":0.20,"ucl":0.35,"ideal":0.275,"unit":"mm"},
+  "Planet Gövdesi": {"lcl":38.30,"ucl":38.45,"ideal":38.35,"unit":"mm"},
+  "Aks Kovanı Keçesi Boşluk Mesafe Ölçüleri": {"lcl":1.4,"ucl":1.9,"ideal":1.65,"unit":"mm"}
+};
+const VERSION='v55'; const K='basak_lokal_v37_';
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyAi4xWKLnZzetIDYknCTaDdebMfOBSLF28",
+  authDomain:"basak-traktor-dilara.firebaseapp.com",
+  projectId:"basak-traktor-dilara",
+  storageBucket:"basak-traktor-dilara.firebasestorage.app",
+  messagingSenderId:"1034864780126",
+  appId:"1:1034864780126:web:bfdd1a07db2cd19eed25cf",
+  measurementId:"G-MC1LQ2LX4Z"
+};
+const CLOUD_KEYS=['pass','poly','reworks','ts','spc','notes','attendance','logs','motto','personnelCards','polySnapshots','polyHistory','polyChartSaves'];
+let CLOUD_DB=null,CLOUD_READY=false,CLOUD_LOADING=true,CLOUD_SAVE_TIMER={},CLOUD_UNSUBS=[],CLOUD_LAST_RENDER=0,CLOUD_LAST_WRITE={};
+let currentUser=null,currentTab='dashboard',currentPolyDept='Tümü',currentOpGroup='737 Aktarma',currentMonth=new Date(),selectedNoteDate='',spcValues=[],polyOrderCache={dept:'',order:[]},opImageState={imgs:[],idx:0,title:''},polyCompTimers={},currentPolyHistSicil='';
+const $=id=>document.getElementById(id);
+function localOnlySet(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
+function LS(k,d){try{let raw=localStorage.getItem(K+k);if(raw===null||raw===undefined)return d;let val=JSON.parse(raw);return val??d}catch(e){return d}}
+function SET(k,v){localOnlySet(k,v);if(CLOUD_READY)cloudSave(k,v);return v}
+function cloudInit(){
+  try{
+    if(!window.firebase)return false;
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    CLOUD_DB=firebase.firestore();
+    return true;
+  }catch(e){console.warn('Firebase başlatılamadı:',e);CLOUD_DB=null;return false}
+}
+function cloudDoc(k){return CLOUD_DB.collection('basak_kds_shared').doc(k)}
+function cloudSave(k,v){
+  if(!CLOUD_DB||!CLOUD_KEYS.includes(k))return;
+  clearTimeout(CLOUD_SAVE_TIMER[k]);
+  CLOUD_LAST_WRITE[k]=Date.now();
+  CLOUD_SAVE_TIMER[k]=setTimeout(()=>{
+    cloudDoc(k).set({value:v,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:(currentUser&&currentUser.sicil)||'sistem'}, {merge:true})
+      .catch(e=>console.warn('Firebase kayıt hatası:',k,e));
+  },300);
+}
+async function cloudLoadAll(){
+  if(!CLOUD_DB){CLOUD_READY=true;CLOUD_LOADING=false;return}
+  try{
+    for(const k of CLOUD_KEYS){
+      let snap=await cloudDoc(k).get();
+      if(snap.exists&&snap.data()&&Object.prototype.hasOwnProperty.call(snap.data(),'value')){
+        localOnlySet(k,snap.data().value);
+      }
+    }
+    cloudListenAll();
+  }catch(e){
+    console.warn('Firebase veri okuma hatası:',e);
+  }finally{
+    CLOUD_READY=true;
+    CLOUD_LOADING=false;
+  }
+}
+function cloudListenAll(){
+  if(!CLOUD_DB)return;
+  CLOUD_UNSUBS.forEach(u=>{try{u()}catch(e){}});
+  CLOUD_UNSUBS=[];
+  CLOUD_KEYS.forEach(k=>{
+    let unsub=cloudDoc(k).onSnapshot(snap=>{
+      if(!snap.exists||!snap.data()||!Object.prototype.hasOwnProperty.call(snap.data(),'value'))return;
+      if(Date.now()-(CLOUD_LAST_WRITE[k]||0)<900)return;
+      localOnlySet(k,snap.data().value);
+      if(currentUser&&Date.now()-CLOUD_LAST_RENDER>650){
+        CLOUD_LAST_RENDER=Date.now();
+        try{show(currentTab||'dashboard')}catch(e){}
+      }
+    },e=>console.warn('Firebase dinleme hatası:',k,e));
+    CLOUD_UNSUBS.push(unsub);
+  });
+}
+async function bootCloud(){
+  cloudInit();
+  if(CLOUD_DB){
+    await Promise.race([
+      cloudLoadAll(),
+      new Promise(resolve=>setTimeout(()=>{CLOUD_READY=true;CLOUD_LOADING=false;resolve()},3000))
+    ]);
+  }else{
+    CLOUD_READY=true;
+    CLOUD_LOADING=false;
+  }
+  try{seed()}catch(e){console.warn('Başlangıç veri kontrolü yapılamadı:',e)}
+  CLOUD_KEYS.forEach(k=>{let v=LS(k,null);if(v!==null)cloudSave(k,v)});
+  tryRestoreSession();
+}
+const OP_IMAGES={'737 Aktarma':{10:['op10-1.png','op10-2.png']}};
+function seed(){
+  let pass=LS('pass',{}); USERS.forEach(u=>{if(!pass[u.sicil]) pass[u.sicil]=u.sicil}); SET('pass',pass);
+
+  let poly=LS('poly',null);
+  if(!Array.isArray(poly)||!poly.length){
+    poly=JSON.parse(JSON.stringify(WORKERS));
+  }
+  poly.forEach(w=>{if(!w.title)w.title='İŞÇİ';if(!w.role)w.role=w.title;
+    if(w.sicil==='F001'||w.name==='Mahmut K.'){w.sicil='P1644';w.name='MAHMUT SADOĞLU';}
+    if(w.sicil==='F002'||w.name==='Osman S.'){w.sicil='P4444';w.name='OSMAN SERDAROĞLU';}
+    w.name=formatNameTR(w.name);
+  });
+  SET('poly',poly);
+
+  let cards=LS('personnelCards',null);
+  if(cards){
+    if(cards.F001){cards.P1644={...cards.F001,fullName:'MAHMUT SADOĞLU',personnelCode:'P1644'};delete cards.F001}
+    if(cards.F002){cards.P4444={...cards.F002,fullName:'OSMAN SERDAROĞLU',personnelCode:'P4444'};delete cards.F002}
+    if(cards.P1644){cards.P1644.fullName='MAHMUT SADOĞLU';cards.P1644.personnelCode='P1644'}
+    if(cards.P4444){cards.P4444.fullName='OSMAN SERDAROĞLU';cards.P4444.personnelCode='P4444'}
+    Object.keys(cards).forEach(k=>{if(cards[k]&&cards[k].fullName)cards[k].fullName=formatNameTR(cards[k].fullName)});
+    SET('personnelCards',cards);
+  }
+
+  formatAllDefinedNames();
+
+  if(!LS('reworks',null)) SET('reworks', []);
+  if(!LS('spc',null)) SET('spc', []);
+  if(!LS('ts',null)) SET('ts', []);
+  if(!LS('notes',null)) SET('notes', []);
+  if(!LS('attendance',null)) SET('attendance', {});
+  if(!LS('logs',null)) SET('logs', []);
+  if(!LS('polyHistory',null)) SET('polyHistory', []);
+  if(!LS('polySnapshots',null)) SET('polySnapshots', []);
+  if(!LS('polyChartSaves',null)) SET('polyChartSaves', []);
+  let motto=LS('motto',null);
+  if(!motto || motto==='Veriye dayalı karar, sürdürülebilir üretimin temelidir.' || motto==='KALİTE KONTROL EDİLMEZ ÜRETİLİR.') SET('motto','Kalite kontrol edilmez, üretilir.');
+}
+function getSeedReworks(){return [];}
+function logEvent(action){let logs=LS('logs',[]);let u=currentUser||{};logs.unshift({date:new Date().toLocaleString('tr-TR'),sicil:u.sicil||'-',name:u.name||'Sistem',action,device:navigator.userAgent});SET('logs',logs.slice(0,600))}
+
+function renderSidebarBirthdays(){let box=$('sideBirthdays');if(!box)return;let births=getUpcomingBirthdays().slice(0,4);box.innerHTML=`<h4>🎂 Yaklaşan Doğum Günleri</h4>${births.map(b=>`<div class="side-birthday"><b>${b.name}</b><span>${b.display} · ${b.diff===0?'Bugün 🎉':b.diff+' gün kaldı'}</span></div>`).join('')||'<div class="side-birthday">Kayıt yok.</div>'}`}
+function openProfile(){if(!currentUser)return;let modal=document.createElement('div');modal.className='modal';modal.innerHTML=`<div class="modalbox" style="max-width:640px"><div class="modalhead"><h3>Profil Bilgileri</h3><button class="ghost" onclick="this.closest('.modal').remove()">Kapat</button></div><div class="modalbody"><div class="profile-grid"><div class="profile-photo">${currentUser.photo?`<img src="${currentUser.photo}">`:currentUser.name[0]}</div><div><h2 style="margin:0;color:#16476f">${formatNameTR(currentUser.name)}</h2><p><b>Sicil:</b> ${currentUser.sicil}</p><p><b>Görev:</b> ${currentUser.role}</p><p><b>Bölüm:</b> ${currentUser.dept}</p><div class="profile-actions"><button class="primary" onclick="show('personnel');this.closest('.modal').remove()">Personel Kartımı Aç</button><button type="button" class="danger" onclick="window.logout();return false;">Çıkış Yap</button></div></div></div></div></div>`;document.body.appendChild(modal)}
+function login(e){
+  e.preventDefault();
+  try{seed()}catch(_){ }
+  let sic=$('sicil').value.trim().toUpperCase(),
+      pass=$('sifre').value.trim(),
+      u=USERS.find(x=>x.sicil===sic),
+      db=LS('pass',{});
+  if(!u){$('loginErr').classList.remove('hide');return}
+  let saved=db[sic]||sic;
+  if(pass===sic && saved===sic){
+    currentUser=u;
+    $('loginErr').classList.add('hide');
+    $('loginCard').classList.add('hide');
+    $('resetCard').classList.remove('hide');
+    return;
+  }
+  if(saved!==pass){
+    $('loginErr').classList.remove('hide');
+    return;
+  }
+  currentUser=u;
+  enter();
+}
+function savePass(e){
+  e.preventDefault();
+  let a=String($('newPass1').value||'').trim(),b=String($('newPass2').value||'').trim();
+  if(a.length<4)return alert('Yeni şifre en az 4 karakter olmalıdır.');
+  if(a!==b)return alert('Şifreler eşleşmiyor.');
+  if(a===currentUser.sicil)return alert('Yeni şifre sicil numarası ile aynı olamaz.');
+  let db=LS('pass',{});
+  db[currentUser.sicil]=a;
+  SET('pass',db);
+  try{sessionStorage.setItem(K+'activeUser',currentUser.sicil);localStorage.removeItem(K+'activeUser')}catch(e){}
+  logEvent('Şifresini değiştirdi.');
+  enter();
+}
+function forgot(){
+  let sic=$('sicil')?.value.trim().toUpperCase();
+  if(!sic)return alert('Önce Sicil No alanına sicilinizi yazın.');
+  let u=USERS.find(x=>x.sicil===sic);
+  if(!u)return alert('Bu sicil sistemde tanımlı değil.');
+  let db=LS('pass',{});
+  db[sic]=sic;
+  SET('pass',db);
+  try{sessionStorage.removeItem(K+'activeUser');localStorage.removeItem(K+'activeUser')}catch(e){}
+  alert('Şifre sıfırlandı. Şifreniz tekrar sicil numaranızdır. Giriş yapınca yeni şifre belirlemeniz istenecek.');
+}
+function enter(){
+  if(!currentUser)return;
+  try{sessionStorage.setItem(K+'activeUser',currentUser.sicil);localStorage.removeItem(K+'activeUser')}catch(e){}
+  $('loginScreen').classList.add('hide');
+  $('resetCard').classList.add('hide');
+  $('loginCard').classList.remove('hide');
+  $('app').classList.remove('hide');
+  $('who').innerHTML=`<b>${currentUser.name}</b><br><span>${currentUser.role} · ${currentUser.sicil}</span>`;
+  $('hello').textContent=currentUser.name.split(' ')[0];
+  $('avatar').innerHTML=currentUser.photo?`<img src="${currentUser.photo}">`:currentUser.name[0];
+  document.querySelectorAll('.adminOnly').forEach(x=>x.classList.add('hide'));
+  if(currentUser.sicil==='P2344')document.querySelectorAll('.adminOnly').forEach(x=>x.classList.remove('hide'));
+  logEvent('Sisteme giriş yaptı.');
+  show(currentTab||'dashboard');
+}
+function tryRestoreSession(){
+  if(currentUser)return;
+  try{localStorage.removeItem(K+'activeUser')}catch(e){}
+  let sic='';
+  try{sic=sessionStorage.getItem(K+'activeUser')}catch(e){}
+  if(!sic)return;
+  let u=USERS.find(x=>x.sicil===sic);
+  if(!u)return;
+  currentUser=u;
+  enter();
+}
+function logout(){
+  try{sessionStorage.removeItem(K+'activeUser');localStorage.removeItem(K+'activeUser')}catch(e){}
+  currentUser=null;
+  currentTab='dashboard';
+  document.querySelectorAll('.modal').forEach(m=>m.remove());
+  $('app').classList.add('hide');
+  $('loginScreen').classList.remove('hide');
+  $('loginCard').classList.remove('hide');
+  $('resetCard').classList.add('hide');
+  $('loginErr').classList.add('hide');
+  document.querySelectorAll('.adminOnly').forEach(x=>x.classList.add('hide'));
+  let s=$('sifre'); if(s)s.value='';
+}
+window.logout=logout;
+function show(tab){currentTab=tab;document.querySelectorAll('.tab').forEach(x=>x.classList.add('hide'));let target=$('tab-'+tab);if(target)target.classList.remove('hide');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));let b=$('nav-'+tab);if(b)b.classList.add('active');$('topTitle').textContent=({dashboard:'ANA SAYFA',time:'İŞLEM SÜRELERİ',ops:'OPERASYON SAYFALARI',poly:'POLİVALANS MATRİSİ',spc:'SPC',rework:'REWORK',att:'YOKLAMA',notes:'NOTLARIM',personnel:'PERSONELLER',birthdays:'DOĞUM GÜNLERİ',logs:'KAYITLAR'}[tab]||tab);try{if(tab==='dashboard')renderDash(); if(tab==='time')renderTime(); if(tab==='ops')renderOpMenu(); if(tab==='poly')renderPoly(true); if(tab==='spc')renderSpc(); if(tab==='rework')renderRework(); if(tab==='att')renderAttendance(); if(tab==='notes')renderCalendar(); if(tab==='personnel')renderPersonnel(); if(tab==='birthdays')renderBirthdays(); if(tab==='logs')renderLogs()}catch(err){console.error(err);let box=target?.querySelector('div[id$="Wrap"],#dash,#opDetail')||target;if(box)box.innerHTML='<div class="card"><div class="warn">Bu sayfa yüklenirken hata oluştu. Lütfen sayfayı yenileyin. Hata: '+err.message+'</div></div>'}}
+function parseHireDate(v){if(!v)return null;if(/^\d{4}-\d{2}-\d{2}/.test(v))return new Date(v);let p=String(v).split('/');if(p.length===3)return new Date(+p[2],+p[1]-1,+p[0]);return null}
+function expYears(v){let d=parseHireDate(v);if(!d||isNaN(d))return 0;let t=new Date(),y=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))y--;return Math.max(0,y)}
+function expPoint(w){let y=expYears(w.hireDate);if(y<1)return 0;if(y<2)return 10;if(y<3)return 20;if(y<4)return 30;if(y<5)return 40;if(y<6)return 50;if(y<7)return 60;if(y<8)return 70;if(y<9)return 80;if(y<10)return 90;return 100} function posPoint(w){return String(w.title||'').toUpperCase().includes('POSTABAŞI')?50:0}
+
+
+function parseNumTR(v){
+  if(v===null||v===undefined)return NaN;
+  if(typeof v==='number')return v;
+  let s=String(v).trim().replace(/\s/g,'').replace(',', '.');
+  if(s==='')return NaN;
+  return Number(s);
+}
+function fmtInputNum(v){
+  let n=parseNumTR(v);
+  return Number.isFinite(n)?n:'';
+}
+function cleanScoreInput(v){
+  let s=String(v??'').replace(',', '.').replace(/[^\d.]/g,'');
+  let parts=s.split('.');
+  if(parts.length>2)s=parts.shift()+'.'+parts.join('');
+  let n=Number(s);
+  if(Number.isFinite(n)&&n>100)s='100';
+  if(Number.isFinite(n)&&n<0)s='0';
+  return s;
+}
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function trTitleCaseWord(w){
+  if(!w)return '';
+  let lower=String(w).toLocaleLowerCase('tr-TR');
+  return lower.charAt(0).toLocaleUpperCase('tr-TR')+lower.slice(1);
+}
+function formatNameTR(name){
+  let parts=String(name||'').trim().replace(/\s+/g,' ').split(' ').filter(Boolean);
+  if(!parts.length)return '';
+  if(parts.length===1)return trTitleCaseWord(parts[0]);
+  let surname=parts.pop().toLocaleUpperCase('tr-TR');
+  return parts.map(trTitleCaseWord).concat([surname]).join(' ');
+}
+function avgComp(w){
+  let comps=Array.isArray(w?.competencies)?w.competencies:[];
+  return comps.reduce((a,c)=>a+Number(c.score||0),0)/Math.max(comps.length,1);
+}
+function polySnapshotItem(w,date,iso){
+  let pos=posPoint(w), exp=expPoint(w), avg=Number(avgComp(w).toFixed(2)), total=Number(calcTotal(w).toFixed(2));
+  return {
+    date:date||new Date().toLocaleString('tr-TR'),
+    iso:iso||new Date().toISOString(),
+    sicil:w.sicil,
+    name:formatNameTR(w.name||''),
+    dept:w.dept||'',
+    position:(w.title||w.role||'İŞÇİ'),
+    posPoint:pos,
+    expPoint:exp,
+    avg:avg,
+    total:total,
+    comps:(w.competencies||[]).map(c=>({name:c.name,score:Number(c.score||0)}))
+  };
+}
+function addPolyHistoryEntry(item){
+  let hist=LS('polyHistory',[]);
+  if(!Array.isArray(hist))hist=[];
+  let last=hist.filter(h=>h.sicil===item.sicil).slice(-1)[0];
+  if(last&&Number(last.avg)===Number(item.avg)&&Number(last.total)===Number(item.total)&&Date.now()-new Date(last.iso||0).getTime()<120000)return;
+  hist.push(item);
+  if(hist.length>800)hist=hist.slice(-800);
+  SET('polyHistory',hist);
+}
+function recordPolyHistory(w){
+  if(!w)return;
+  addPolyHistoryEntry(polySnapshotItem(w));
+}
+function getPolyHistoryFor(sicil){
+  let hist=LS('polyHistory',[]);
+  if(!Array.isArray(hist))hist=[];
+  let snaps=LS('polySnapshots',[]);
+  if(Array.isArray(snaps)){
+    snaps.forEach(s=>{
+      if(Array.isArray(s.items)){
+        s.items.filter(i=>i.sicil===sicil).forEach(i=>hist.push({...i,date:i.date||s.date,iso:i.iso||s.iso||''}));
+      }
+    });
+  }
+  let seen={};
+  return hist.filter(h=>h.sicil===sicil).sort((a,b)=>new Date(a.iso||a.date||0)-new Date(b.iso||b.date||0)).filter(h=>{
+    let key=(h.iso||h.date)+'_'+h.avg+'_'+h.total;
+    if(seen[key])return false;
+    seen[key]=true;
+    return true;
+  });
+}
+function polyHistorySvg(items){
+  if(!items.length)return '<div class="empty-state">Bu çalışan için henüz geçmiş kayıt bulunmuyor.</div>';
+  let vals=items.map(x=>Number(x.total||0));
+  let max=250,min=0,w=680,h=250,pad=42;
+  let xStep=items.length>1?(w-2*pad)/(items.length-1):0;
+  let yOf=v=>h-pad-((v-min)/(max-min))*(h-2*pad);
+  let xOf=i=>pad+i*xStep;
+  let axis='#16476f', grid='#d7e6f4', line='#b5121b', point='#b5121b', text='#16476f';
+  let pts=vals.map((v,i)=>`${xOf(i)},${yOf(v)}`).join(' ');
+  let circles=vals.map((v,i)=>{let x=xOf(i),y=yOf(v);return `<circle cx="${x}" cy="${y}" r="5" fill="${point}" stroke="#ffffff" stroke-width="2"></circle><text x="${x}" y="${y-10}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:${text}">${v.toFixed(0)}</text>`}).join('');
+  let first=items[0],last=items[items.length-1];
+  return `<div class="poly-chart-title">1. Genel Puan Grafiği</div>
+  <svg class="poly-history-svg total-score" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="background:#ffffff;border:1px solid #dbe6f3;border-radius:12px">
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" style="stroke:${axis};stroke-width:1.6"></line>
+    <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" style="stroke:${axis};stroke-width:1.6"></line>
+    <line x1="${pad}" y1="${pad}" x2="${w-pad}" y2="${pad}" style="stroke:${grid};stroke-width:1"></line>
+    <line x1="${pad}" y1="${yOf(200)}" x2="${w-pad}" y2="${yOf(200)}" style="stroke:${grid};stroke-width:1"></line>
+    <line x1="${pad}" y1="${yOf(150)}" x2="${w-pad}" y2="${yOf(150)}" style="stroke:${grid};stroke-width:1"></line>
+    <line x1="${pad}" y1="${yOf(100)}" x2="${w-pad}" y2="${yOf(100)}" style="stroke:${grid};stroke-width:1"></line>
+    <line x1="${pad}" y1="${yOf(50)}" x2="${w-pad}" y2="${yOf(50)}" style="stroke:${grid};stroke-width:1"></line>
+    <text x="7" y="${pad+4}" style="font-size:10px;font-weight:700;fill:${text}">250</text>
+    <text x="7" y="${yOf(200)+4}" style="font-size:10px;font-weight:700;fill:${text}">200</text>
+    <text x="7" y="${yOf(150)+4}" style="font-size:10px;font-weight:700;fill:${text}">150</text>
+    <text x="13" y="${yOf(100)+4}" style="font-size:10px;font-weight:700;fill:${text}">100</text>
+    <text x="19" y="${yOf(50)+4}" style="font-size:10px;font-weight:700;fill:${text}">50</text>
+    <text x="25" y="${h-pad+4}" style="font-size:10px;font-weight:700;fill:${text}">0</text>
+    <polyline points="${pts}" style="fill:none;stroke:${line};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"></polyline>${circles}
+    <text x="${pad}" y="${h-8}" text-anchor="start" style="font-size:10px;font-weight:700;fill:${text}">${first.date||''}</text>
+    <text x="${w-pad}" y="${h-8}" text-anchor="end" style="font-size:10px;font-weight:700;fill:${text}">${last.date||''}</text>
+  </svg>`;
+}
+function compScoreFromItem(item,compName){
+  let c=(item.comps||[]).find(x=>String(x.name)===String(compName));
+  return c?Number(c.score||0):null;
+}
+function polyCompetencySvg(items,compName,idx){
+  let pairs=items.map((it,i)=>({it,i,v:compScoreFromItem(it,compName)})).filter(x=>x.v!==null);
+  if(!pairs.length)return '';
+  let max=100,min=0,w=680,h=210,pad=38;
+  let xStep=pairs.length>1?(w-2*pad)/(pairs.length-1):0;
+  let yOf=v=>h-pad-((v-min)/(max-min))*(h-2*pad);
+  let xOf=i=>pad+i*xStep;
+  let axis='#16476f', grid='#d7e6f4', line='#16476f', point='#b5121b', text='#16476f';
+  let pts=pairs.map((p,i)=>`${xOf(i)},${yOf(p.v)}`).join(' ');
+  let circles=pairs.map((p,i)=>{let x=xOf(i),y=yOf(p.v);return `<circle cx="${x}" cy="${y}" r="4.5" fill="${point}" stroke="#ffffff" stroke-width="2"></circle><text x="${x}" y="${y-9}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:${text}">${p.v.toFixed(0)}</text>`}).join('');
+  let first=pairs[0].it,last=pairs[pairs.length-1].it;
+  return `<div class="poly-comp-chart"><div class="poly-chart-subtitle">${idx}. ${compName}</div>
+    <svg class="poly-history-svg comp-score" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="background:#ffffff;border:1px solid #dbe6f3;border-radius:12px">
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" style="stroke:${axis};stroke-width:1.6"></line>
+      <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" style="stroke:${axis};stroke-width:1.6"></line>
+      <line x1="${pad}" y1="${pad}" x2="${w-pad}" y2="${pad}" style="stroke:${grid};stroke-width:1"></line>
+      <line x1="${pad}" y1="${yOf(75)}" x2="${w-pad}" y2="${yOf(75)}" style="stroke:${grid};stroke-width:1"></line>
+      <line x1="${pad}" y1="${yOf(50)}" x2="${w-pad}" y2="${yOf(50)}" style="stroke:${grid};stroke-width:1"></line>
+      <line x1="${pad}" y1="${yOf(25)}" x2="${w-pad}" y2="${yOf(25)}" style="stroke:${grid};stroke-width:1"></line>
+      <text x="8" y="${pad+4}" style="font-size:10px;font-weight:700;fill:${text}">100</text>
+      <text x="14" y="${yOf(75)+4}" style="font-size:10px;font-weight:700;fill:${text}">75</text>
+      <text x="14" y="${yOf(50)+4}" style="font-size:10px;font-weight:700;fill:${text}">50</text>
+      <text x="14" y="${yOf(25)+4}" style="font-size:10px;font-weight:700;fill:${text}">25</text>
+      <text x="20" y="${h-pad+4}" style="font-size:10px;font-weight:700;fill:${text}">0</text>
+      <polyline points="${pts}" style="fill:none;stroke:${line};stroke-width:3;stroke-linecap:round;stroke-linejoin:round"></polyline>${circles}
+      <text x="${pad}" y="${h-7}" text-anchor="start" style="font-size:10px;font-weight:700;fill:${text}">${first.date||''}</text>
+      <text x="${w-pad}" y="${h-7}" text-anchor="end" style="font-size:10px;font-weight:700;fill:${text}">${last.date||''}</text>
+    </svg>
+  </div>`;
+}
+function polyCompetencyCharts(items){
+  if(!items.length)return '';
+  let names=[];
+  items.forEach(it=>(it.comps||[]).forEach(c=>{if(c.name&&!names.includes(c.name))names.push(c.name)}));
+  if(!names.length)return '<div class="empty-state">Yeterlilik geçmişi bulunmuyor.</div>';
+  return `<div class="poly-chart-title">2. Yeterliliklerin Ayrı Ayrı Grafikleri</div><div class="poly-comp-grid">${names.map((n,i)=>polyCompetencySvg(items,n,i+1)).join('')}</div>`;
+}
+
+
+function getCurrentPolyHistoryBundle(){
+  let sic=currentPolyHistSicil||$('polyHistPerson')?.value;
+  let poly=LS('poly',[]);
+  let person=poly.find(w=>w.sicil===sic);
+  let hist=getPolyHistoryFor(sic);
+  if(person){
+    let live=polySnapshotItem(person,'Güncel',new Date().toISOString());
+    if(!hist.length||Number(hist[hist.length-1].total)!==live.total||String(hist[hist.length-1].position)!==String(live.position))hist.push(live);
+    else hist[hist.length-1]=live;
+  }
+  return {sicil:sic,person,hist};
+}
+function saveCurrentPolyCharts(){
+  let b=getCurrentPolyHistoryBundle();
+  if(!b.person)return alert('Çalışan seçiniz.');
+  let all=LS('polyChartSaves',[]);
+  if(!Array.isArray(all))all=[];
+  let rec={id:Date.now(),date:new Date().toLocaleString('tr-TR'),sicil:b.sicil,name:formatNameTR(b.person.name),dept:b.person.dept||'',hist:b.hist};
+  all.push(rec);
+  if(all.length>150)all=all.slice(-150);
+  SET('polyChartSaves',all);
+  recordPolyHistory(b.person);
+  renderPolyHistory();
+  alert('Polivalans grafikleri ve geçmiş verileri kaydedildi.');
+}
+function renderPolyChartSaves(sicil){
+  let all=LS('polyChartSaves',[]);
+  if(!Array.isArray(all))all=[];
+  let rows=all.filter(x=>x.sicil===sicil).slice().reverse();
+  if(!rows.length)return '<div class="empty-state">Bu çalışan için kaydedilmiş grafik kaydı yok.</div>';
+  return `<div class="tablewrap"><table><thead><tr><th>Kayıt Tarihi</th><th>Çalışan</th><th>Bölüm</th><th>Geçmiş Nokta</th><th>İşlem</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.dept||'-'}</td><td>${(r.hist||[]).length}</td><td><button class="ghost" onclick="printSavedPolyCharts(${r.id})">Yazdır</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function printCurrentPolyHistory(){
+  let b=getCurrentPolyHistoryBundle();
+  if(!b.person)return alert('Çalışan seçiniz.');
+  printPolyReport(b.person,b.hist,'Polivalans Geçmişi - '+formatNameTR(b.person.name),new Date().toLocaleString('tr-TR'));
+}
+function printSavedPolyCharts(id){
+  let all=LS('polyChartSaves',[]);
+  let r=Array.isArray(all)?all.find(x=>Number(x.id)===Number(id)):null;
+  if(!r)return alert('Kayıt bulunamadı.');
+  let person={name:r.name,sicil:r.sicil,dept:r.dept||''};
+  let hist=r.hist||[];
+  printPolyReport(person,hist,'Polivalans Grafik Kaydı - '+r.name,r.date);
+}
+function renderPolyHistory(){
+  let sel=$('polyHistPerson'); if(!sel)return;
+  let sic=sel.value; currentPolyHistSicil=sic;
+  let poly=LS('poly',[]);
+  let person=poly.find(w=>w.sicil===sic);
+  let hist=getPolyHistoryFor(sic);
+  if(person){
+    let live=polySnapshotItem(person,'Güncel',new Date().toISOString());
+    if(!hist.length||Number(hist[hist.length-1].total)!==live.total||String(hist[hist.length-1].position)!==String(live.position)){
+      hist.push(live);
+    }else{
+      hist[hist.length-1]=live;
+    }
+  }
+  let rows=hist.slice().reverse().map(h=>`<tr>
+    <td>${h.date||'-'}</td>
+    <td>${h.position||'-'}</td>
+    <td>${Number(h.posPoint||0)}</td>
+    <td>${Number(h.expPoint||0)}</td>
+    <td><b>${Number(h.avg||0)}</b></td>
+    <td><b>${Number(h.total||0)}</b></td>
+    <td>${(h.comps||[]).map(c=>`${c.name}: ${c.score}`).join('<br>')}</td>
+  </tr>`).join('')||'<tr><td colspan="7">Geçmiş kayıt yok.</td></tr>';
+  $('polyHistoryBox').innerHTML=`<div class="history-head">
+    <div><b>${person?formatNameTR(person.name):''}</b><div class="small">Önce genel puan, ardından ana yeterlilik bazlı yükseliş/düşüş grafikleri gösterilir.</div></div>
+    <div class="history-actions no-print"><button class="primary" onclick="saveCurrentPolyCharts()">Grafikleri Kaydet</button><button class="ghost" onclick="printCurrentPolyHistory()">Grafikleri / Geçmişi Yazdır</button></div>
+  </div>${polyHistorySvg(hist)}${polyCompetencyCharts(hist)}<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Pozisyon</th><th>Poz. Puan</th><th>Den. Puan</th><th>Ana Yet. Ort.</th><th>Toplam</th><th>Yeterlilik Detayı</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="poly-chart-title">3. Kaydedilmiş Grafik ve Geçmiş Kayıtları</div>${renderPolyChartSaves(sic)}`;
+}
+function renderPolySnapshots(){
+  let snaps=LS('polySnapshots',[]);
+  if(!Array.isArray(snaps)||!snaps.length){$('polySnaps').innerHTML='Henüz kayıt yok.';return}
+  $('polySnaps').innerHTML=`<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Kişi Sayısı</th><th>Lider</th></tr></thead><tbody>${snaps.slice().reverse().map(s=>`<tr><td>${s.date||'-'}</td><td>${s.dept||'-'}</td><td>${s.count||0}</td><td>${s.leader||'-'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function formatAllDefinedNames(){
+  USERS.forEach(u=>{u.name=formatNameTR(u.name);});
+  WORKERS.forEach(w=>{w.name=formatNameTR(w.name);});
+  let cards=LS('personnelCards',null);
+  if(cards){
+    Object.keys(cards).forEach(k=>{if(cards[k]&&cards[k].fullName)cards[k].fullName=formatNameTR(cards[k].fullName);});
+    SET('personnelCards',cards);
+  }
+  let poly=LS('poly',null);
+  if(Array.isArray(poly)){
+    poly.forEach(w=>{w.name=formatNameTR(w.name);});
+    SET('poly',poly);
+  }
+}
+
+function calcTotal(w){if(!w)return 0;let avg=(w.competencies||[]).reduce((a,c)=>a+Number(c.score||0),0)/Math.max((w.competencies||[]).length,1);return posPoint(w)+expPoint(w)+avg} function polyStatus(p){if(p<29)return 'Çalışamaz'; if(p<49)return 'Eğitime ihtiyacı var'; if(p<69)return 'Gözetim altında çalışabilir'; if(p<84)return 'Tek başına çalışabilir'; return 'Yeterlidir, başkalarına öğretebilir'}
+function getAttendancePeople(){let cards=getPersonnelCards();let extras=USERS.filter(u=>['P2344','P5254','P2754'].includes(u.sicil)).map(u=>({sicil:u.sicil,name:(cards[u.sicil]?.fullName)||u.name,dept:(cards[u.sicil]?.department)||u.dept,title:(cards[u.sicil]?.position)||u.role}));let workers=WORKERS.map(w=>({sicil:w.sicil,name:(cards[w.sicil]?.fullName)||w.name,dept:(cards[w.sicil]?.department)||w.dept,title:(cards[w.sicil]?.position)||w.title||w.role}));let map=new Map();[...extras,...workers].forEach(w=>{if(!map.has(w.sicil))map.set(w.sicil,w)});return [...map.values()]}
+function latestAttendanceRate(){let all=LS('attendance',{}),keys=Object.keys(all).sort();if(!keys.length)return .92;let day=all[keys[keys.length-1]],people=getAttendancePeople();let ok=people.filter(w=>(day[w.sicil]||'Geldi')==='Geldi').length;return ok/people.length}
+function calcAutoOEE(){let avail=latestAttendanceRate(),ts=LS('ts',[]),avg=ts.length?ts.reduce((a,r)=>a+Number(r.avg||0),0)/ts.length:55,perf=Math.max(.65,Math.min(1,60/Math.max(avg,1))),rw=LS('reworks',[]),open=rw.filter(x=>!['Tamamlandı','Çözüldü'].includes(x.status)).length,qual=Math.max(.80,1-(open/Math.max(rw.length+15,15)));return Math.max(0,Math.min(100,avail*perf*qual*100))}
+function getUpcomingBirthdays(){let p=personBirthdayRecords();if(p.length)return p.map(b=>({name:b.fullName,dept:b.department,date:b.birthDate,diff:b.diff,display:b.display}));let today=new Date(),base=new Date(today.getFullYear(),today.getMonth(),today.getDate());return DASH_BIRTHDAYS.map(b=>{let [m,d]=b.date.split('-').map(Number),next=new Date(today.getFullYear(),m-1,d);if(next<base)next=new Date(today.getFullYear()+1,m-1,d);let diff=Math.round((next-base)/86400000);return {...b,diff,display:`${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}`}}).sort((a,b)=>a.diff-b.diff)}
+
+function getDashboardMotto(){let m=LS('motto','Kalite kontrol edilmez, üretilir.');if(!m||m==='Veriye dayalı karar, sürdürülebilir üretimin temelidir.'||m==='KALİTE KONTROL EDİLMEZ ÜRETİLİR.')return 'Kalite kontrol edilmez, üretilir.';return typeof m==='string'?m:'Kalite kontrol edilmez, üretilir.'}
+function getOpenReworkCount(){let rows=LS('reworks',[]);if(!Array.isArray(rows))return 0;return rows.filter(r=>!String(r.action||'').trim()||!String(r.duration||'').trim()||String(r.status||'').trim()==='Tanımlandı').length}
+function getLatestAttendanceOperators(){let all=LS('attendance',{}),keys=Object.keys(all).sort(),people=getAttendancePeople();let team=people.filter(p=>{let t=String(p.position||p.title||'').toUpperCase();return t.includes('OPERATÖR')||t.includes('FORMEN')});if(!keys.length)return team.length;let day=all[keys[keys.length-1]]||{};return team.filter(w=>(day[w.sicil]||'Geldi')==='Geldi').length}
+function getWeeklyPolyLeader(){
+  let poly=LS('poly',[]); if(!Array.isArray(poly) || !poly.length) poly=JSON.parse(JSON.stringify(WORKERS||[]));
+  poly.sort((a,b)=>calcTotal(b)-calcTotal(a));
+  let lead=poly[0]||null;
+  if(!lead) return {name:'Tanımlı değil',dept:'-',score:0};
+  return {name:lead.name||lead.fullName||'Tanımlı değil',dept:lead.dept||lead.department||'-',score:Math.round(calcTotal(lead)||0)};
+}
+function getImprovementData(){
+  return [
+    {dept:'Ön Aks', vals:[300,289,279,269]},
+    {dept:'737 Aktarma', vals:[650,626,603,581]},
+    {dept:'337 Aktarma', vals:[390,376,362,349]},
+    {dept:'Motor', vals:[300,289,278,268]}
+  ];
+}
+function improvementPercent(arr){if(!arr||arr.length<2)return 0;return Math.round(((arr[0]-arr[arr.length-1])/arr[0])*1000)/10}
+function saveDashMotto(){let val=$('dashMottoInput').value.trim()||'Kalite kontrol edilmez, üretilir.';SET('motto',val);logEvent('Ana sayfa mottosunu güncelledi.');renderDash()}
+function officialImprovementChart(d){
+  let vals=d.vals, max=Math.max(...vals), min=Math.min(...vals), range=Math.max(1,max-min);
+  let xs=[45,101,157,213];
+  let chartTop=34, chartBottom=132, axisY=143;
+  let points=vals.map((v,i)=>`${xs[i]},${(chartBottom-((v-min)/range)*(chartBottom-chartTop)).toFixed(1)}`).join(' ');
+  let bars=vals.map((v,i)=>{
+    let h=34+((v-min)/range)*64;
+    let x=xs[i]-12, y=chartBottom-h;
+    return `<rect class="chart-bar" x="${x}" y="${y.toFixed(1)}" width="24" height="${h.toFixed(1)}" rx="5"></rect>
+            <text class="chart-label" x="${xs[i]}" y="${(y-5).toFixed(1)}" text-anchor="middle">${v}</text>`;
+  }).join('');
+  let years=vals.map((v,i)=>`<text class="chart-year" x="${xs[i]}" y="177" text-anchor="middle">${2022+i}</text>`).join('');
+  let dots=vals.map((v,i)=>{let y=chartBottom-((v-min)/range)*(chartBottom-chartTop);return `<circle class="chart-dot" cx="${xs[i]}" cy="${y.toFixed(1)}" r="3.6"></circle>`}).join('');
+  return `<div class="official-chart"><h4>${d.dept}</h4><svg viewBox="0 0 250 194" preserveAspectRatio="xMidYMid meet">
+    <text class="chart-title-small" x="27" y="19">Montaj süresi (dk)</text>
+    <line class="grid-line" x1="24" y1="45" x2="228" y2="45"></line>
+    <line class="grid-line" x1="24" y1="80" x2="228" y2="80"></line>
+    <line class="grid-line" x1="24" y1="115" x2="228" y2="115"></line>
+    <line class="axis-line" x1="24" y1="${axisY}" x2="228" y2="${axisY}"></line>
+    ${bars}
+    <polyline class="chart-line" points="${points}"></polyline>
+    ${dots}
+    ${years}
+  </svg></div>`;
+}
+function renderDash(){
+  let oee=Math.round(calcAutoOEE()||0),
+      openRw=getOpenReworkCount(),
+      opsToday=getLatestAttendanceOperators(),
+      leader=getWeeklyPolyLeader(),
+      motto=getDashboardMotto();
+
+  let data=getImprovementData(),
+      allPeople=getAttendancePeople(),
+      totalOps=allPeople.filter(p=>{let t=String(p.position||p.title||'').toUpperCase();return t.includes('OPERATÖR')||t.includes('FORMEN')}).length;
+
+  let tableRows=data.map(d=>`<tr><td>${d.dept}</td>${d.vals.map(v=>`<td>${v} dk</td>`).join('')}<td><b>%${improvementPercent(d.vals)}</b></td></tr>`).join('');
+  let chartCards=data.map(d=>officialImprovementChart(d)).join('');
+
+  $('dash').innerHTML = `
+  <div class="dash-layout">
+    <div class="motto-strip">
+      <div class="motto-strip-head">
+        <h3>Günlük Motto</h3>
+        <button class="primary" onclick="saveDashMotto()">Mottoyu Kaydet</button>
+      </div>
+      <div class="motto-quote">${motto}</div>
+      <div class="field"><textarea id="dashMottoInput" rows="2">${motto}</textarea></div>
+    </div>
+
+    <div class="dash-middle">
+      <div class="left-stack">
+        <div class="leader-mini clickable-leader" onclick="show('poly')" title="Polivalans matrisine git">
+          <div class="leader-visual">
+            <div class="leader-badge">🏆</div>
+            <div class="leader-meta">
+              <div class="leader-title">Haftanın Polivalans Lideri</div>
+              <div class="leader-name">${leader.name}</div>
+              <div class="leader-sub">${leader.dept}</div>
+              <div class="leader-score">Skor: ${leader.score}</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-label">OEE Verimlilik Hesabı</div>
+          <div class="metric-value blue">%${oee}</div>
+          <div class="metric-sub">Devamlılık + işlem süresi + kalite</div>
+        </div>
+        <div class="metric-card red clickable-metric" onclick="show(\'rework\')" title="Rework sayfasına git">
+          <div class="metric-label">Açık Rework</div>
+          <div class="metric-value red">${openRw}</div>
+          <div class="metric-sub">Kapanmamış rework kayıtları</div>
+        </div>
+        <div class="metric-card green clickable-metric" onclick="show(\'att\')" title="Yoklama sayfasına git">
+          <div class="metric-label">Günlük Çalışan Operatör / Formen Sayısı</div>
+          <div class="metric-value green">${opsToday}</div>
+          <div class="metric-sub">Toplam ${totalOps} operatör/formen içinde</div>
+        </div>
+      </div>
+
+      <div class="improve-card official table-side">
+        <h3>Montaj Hattı Yıllık Ortalama İşlem Süreleri</h3>
+        <table class="improve-table">
+          <thead><tr><th>Departman</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>Toplam İyileşme</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+        
+      </div>
+    </div>
+
+    <div class="bottom-chart-full">
+      <h3>Montaj Hattı Yıllık Ortalama İşlem Süreleri</h3>
+      <div class="official-chart-grid one-row">${chartCards}</div>
+    </div>
+  </div>`;
+}
+function fillTsOps(){let dept=$('tsDept')?.value||'737 Aktarma';let map={'737 Aktarma':'737 Aktarma','337 Aktarma':'337 Aktarma','Borulama':'Borulama','Ön Aks':'Ön Aks','Motor':'Motor'};let ops=OPERATIONS[map[dept]]||[];$('tsOp').innerHTML=ops.map(o=>`<option value="OP${o.no} - ${o.name}">OP${o.no} - ${o.name}</option>`).join('')||'<option>Operasyon tanımlı değil</option>'}
+function secToMinSec(s){s=Number(s)||0;let m=Math.floor(s/60),sec=Math.round(s%60);return `${m} dk ${sec} sn`}
+function addTsValue(){let m=Number($('tsMin')?.value||0),s=Number($('tsSec')?.value||0);if(isNaN(m)||isNaN(s)||m<0||s<0)return alert('Dakika/saniye değerini kontrol edin.');let total=m*60+s;if(total<=0)return alert('Ölçüm değeri 0 olamaz.');tsMeasureValues.push(total);$('tsMin').value='';$('tsSec').value='';$('tsMin').focus();renderTsValues()}
+function editTsValue(i,v){v=Number(v);if(isNaN(v)||v<=0)return;tsMeasureValues[i]=v;renderTsValues()}
+function delTsValue(i){tsMeasureValues.splice(i,1);renderTsValues()}
+function renderTsValues(){let box=$('tsValsBox');if(!box)return;box.innerHTML=tsMeasureValues.map((v,i)=>`<div class="time-value-item"><span>${i+1}</span><input type="number" value="${v}" title="Saniye karşılığı" onchange="editTsValue(${i},this.value)"><b>${secToMinSec(v)}</b><button class="danger" onclick="delTsValue(${i})">Sil</button></div>`).join('')||'<div class="empty-state">Dakika ve saniye girip Enter’a basarak ölçüm ekleyebilirsiniz.</div>'}
+
+function renderTime(){let people=WORKERS.map(w=>`<option value="${w.sicil}">${w.name} (${w.dept})</option>`).join('');tsMeasureValues=[];$('timeWrap').innerHTML=`<div class="grid g2"><div class="card"><h3>Yeni Ölçüm</h3><div class="field"><label>Ölçüm Tarihi</label><input id="tsDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Personel</label><select id="tsPerson">${people}</select></div><div class="field"><label>Bölüm</label><select id="tsDept" onchange="fillTsOps()"><option>Ön Aks</option><option>Motor</option><option selected>737 Aktarma</option><option>337 Aktarma</option><option>Borulama</option></select></div><div class="field"><label>Operasyon</label><select id="tsOp"></select></div><div class="grid g2"><div class="field"><label>Dakika</label><input id="tsMin" type="number" min="0" placeholder="0" onkeydown="if(event.key==='Enter'){event.preventDefault();addTsValue()}"></div><div class="field"><label>Saniye</label><input id="tsSec" type="number" min="0" max="59" placeholder="30" onkeydown="if(event.key==='Enter'){event.preventDefault();addTsValue()}"></div></div><button class="secondary" onclick="addTsValue()">Değer Ekle</button><div id="tsValsBox" class="time-value-list"></div><button class="primary" onclick="saveTs()">Kaydet</button></div><div class="card"><h3>Yazdırma Seçimi</h3><p class="small">Yazdırmak istediğiniz ölçüm kayıtlarını seçebilirsiniz.</p><button class="ghost" onclick="selectAllTs(true)">Tümünü Seç</button><button class="ghost" onclick="selectAllTs(false)">Seçimi Kaldır</button><button class="primary" onclick="printSelectedTs()">Seçilenleri Yazdır / PDF</button></div></div><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Seç</th><th>Tarih</th><th>Personel</th><th>Bölüm</th><th>Operasyon</th><th>Ortalama</th></tr></thead><tbody id="tsBody"></tbody></table></div>`;fillTsOps();renderTsValues();renderTsTable()}
+
+function selectAllTs(v){document.querySelectorAll('.tsPrint').forEach(x=>x.checked=v)}
+function printSelectedTs(){let ids=[...document.querySelectorAll('.tsPrint:checked')].map(x=>Number(x.value));if(!ids.length)return alert('Yazdırmak için en az bir kayıt seçiniz.');let rows=LS('ts',[]).filter(r=>ids.includes(Number(r.id)));let body=`<table><thead><tr><th>Tarih</th><th>Personel</th><th>Sicil</th><th>Bölüm</th><th>Operasyon</th><th>Ölçümler</th><th>Ortalama</th></tr></thead><tbody>${rows.map(r=>{let vals=(r.vals||[]).map((v,i)=>`<div>${i+1}. ${secToMinSec(v)}</div>`).join('');return `<tr><td>${r.date}</td><td>${r.person}</td><td>${r.sicil||''}</td><td>${r.dept}</td><td>${r.op}</td><td><div class="ts-print-values">${vals}</div></td><td><b>${secToMinSec(Number(r.avg||0))}</b></td></tr>`}).join('')}</tbody></table>`;printHtml('İşlem Süreleri Ölçüm Raporu',body)}
+function saveTs(){let vals=tsMeasureValues.slice();if(!vals.length)return alert('En az bir ölçüm giriniz.');let p=WORKERS.find(w=>w.sicil===$('tsPerson').value),rec={id:Date.now(),date:$('tsDate').value,person:p.name,sicil:p.sicil,dept:$('tsDept').value,op:$('tsOp').value,vals,avg:vals.reduce((a,b)=>a+b,0)/vals.length};let all=LS('ts',[]);all.push(rec);SET('ts',all);logEvent('İşlem süresi kaydı ekledi: '+p.name);tsMeasureValues=[];renderTsValues();renderTsTable()}
+function renderTsTable(){let all=LS('ts',[]).slice().reverse();$('tsBody').innerHTML=all.map(r=>`<tr><td><input type="checkbox" class="tsPrint" value="${r.id}"></td><td>${r.date}</td><td>${r.person}</td><td>${r.dept}</td><td>${r.op}</td><td><b>${secToMinSec(Number(r.avg||0))}</b></td></tr>`).join('')||'<tr><td colspan="6">Henüz kayıt yok.</td></tr>'}
+function toggleAllTs(v){document.querySelectorAll('.tsPrint').forEach(x=>x.checked=v)} function printTs(){let ids=[...document.querySelectorAll('.tsPrint:checked')].map(x=>Number(x.value));if(!ids.length)return alert('Lütfen kayıt seçiniz.');let rows=LS('ts',[]).filter(r=>ids.includes(r.id));let tbl='<table><thead><tr><th>Tarih</th><th>Personel</th><th>Bölüm</th><th>Operasyon</th><th>Ölçümler</th><th>Ort.</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r.date}</td><td>${r.person}</td><td>${r.dept}</td><td>${r.op}</td><td>${r.vals.join(', ')}</td><td>${r.avg.toFixed(2)}</td></tr>`).join('')+'</tbody></table>';printHtml('Seçilen İşlem Süresi Kayıtları',tbl)}
+function renderOpMenu(){let order=['337 Aktarma','737 Aktarma','Borulama','Ön Aks','Motor'];let buttons=order.map(k=>`<button class="primary" onclick="openOps('${k}')">${k}</button>`).join('');$('opsMenu').innerHTML=`<div class="card"><h3>Operasyon Grubu Seçiniz</h3><div class="grid g3">${buttons}</div></div><div id="opDetail" style="margin-top:18px"></div>`;openOps(order.includes(currentOpGroup)?currentOpGroup:'737 Aktarma')}
+function openOps(g){currentOpGroup=g;let ops=OPERATIONS[g]||[];if(g!=='737 Aktarma'){$('opDetail').innerHTML=`<div class="title"><h2>${g}</h2><p>Bu bölümde operasyon adları kaldırıldı. Görseller eklendikçe sadece görsel kartları sırayla gösterilecek.</p></div><div class="card"><div class="empty-state">Bu operasyon grubu için henüz görsel tanımlanmadı.</div></div>`;return}$('opDetail').innerHTML=`<div class="title"><h2>${g}</h2><p>Operasyonlar sıra numarasına göre listelenmiştir.</p></div><div class="oplist">${ops.map(o=>{let imgs=(OP_IMAGES[g]&&OP_IMAGES[g][o.no])||[];return `<div class="opcard ${imgs.length?'clickable':''}" ${imgs.length?`onclick="openOpImages('${g}',${o.no})"`:''}><span class="opno">OP ${o.no}</span><h3>${o.name}</h3>${imgs.length?'<p class="small">Görselleri sırayla görmek için tıklayın.</p>':''}</div>`}).join('')}</div>`}
+function openOpImages(group,no){let imgs=(OP_IMAGES[group]&&OP_IMAGES[group][no])||[];opImageState={imgs,idx:0,title:`${group} - OP ${no}`};let modal=document.createElement('div');modal.id='opImgModal';modal.className='modal';modal.innerHTML=`<div class="modalbox" style="max-width:1180px"><div class="modalhead"><h3>${opImageState.title}</h3><button class="ghost" onclick="this.closest('.modal').remove()">Kapat</button></div><div class="modalbody"><div class="small" style="margin-bottom:10px">Görseller tek tek gösterilir. Sonradan 5-6 görsel eklense de sırayla gezilebilir.</div><div id="opImageView" class="op-image-view"></div><div class="op-image-actions"><button class="secondary" onclick="prevOpImg()">‹ Önceki</button><span id="opImgCounter" class="pill"></span><button class="secondary" onclick="nextOpImg()">Sonraki ›</button></div></div></div>`;document.body.appendChild(modal);renderOpImg()}
+function renderOpImg(){let s=opImageState;if(!s.imgs.length){$('opImageView').innerHTML='<div class="empty-state">Bu operasyona görsel eklenmemiş.</div>';return}$('opImageView').innerHTML=`<img src="${s.imgs[s.idx]}" alt="Operasyon görseli ${s.idx+1}">`;$('opImgCounter').textContent=`${s.idx+1} / ${s.imgs.length}`} function prevOpImg(){if(opImageState.idx>0)opImageState.idx--;renderOpImg()} function nextOpImg(){if(opImageState.idx<opImageState.imgs.length-1)opImageState.idx++;renderOpImg()}
+function renderPoly(refreshOrder=false){
+  applyPersonnelCardsToBase();
+  let poly=LS('poly',[]);
+  if(!Array.isArray(poly)||!poly.length){poly=JSON.parse(JSON.stringify(WORKERS));SET('poly',poly)}
+  poly.forEach(w=>w.name=formatNameTR(w.name));
+  SET('poly',poly);
+  poly=poly.filter(w=>String(w.role||w.title||'').toUpperCase()!=='FORMEN');
+  let depts=['Tümü','Depo','Ön Aks','Aktarma','Motor'];
+  let saveBtn='<button class="primary" onclick="savePolySnapshot()">Hesapla & Kaydet</button>';
+  $('polyWrap').innerHTML=`<div class="tabs">${depts.map(d=>`<button class="${currentPolyDept===d?'active':''}" onclick="currentPolyDept='${d}';polyOrderCache={dept:'',order:[]};renderPoly(true)">${d}</button>`).join('')}</div>
+  <div class="poly-save-bar">${saveBtn}<button class="ghost" onclick="printPoly()">PDF / Yazdır</button></div>
+  <div class="warn" style="margin:12px 0">Her departmanda yalnızca 1 POSTABAŞI seçilebilir. Ana yeterlilik puanını yazmayı bitirince hesaplama otomatik güncellenir.</div>
+  <div class="tablewrap"><table class="poly-table"><thead><tr><th>Sıra</th><th>Sicil</th><th>Ad Soyad</th><th>Dept</th><th>Pozisyon</th><th>Poz. Puan</th><th>Deneyim</th><th>Den. Puan</th><th>Ana Yeterlilikler</th><th>Beceri Ort.</th><th>Toplam</th><th>Durum</th></tr></thead><tbody id="polyBody"></tbody></table></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Çalışan Ana Yeterlilik Geçmişi</h3>
+    <div class="field"><label>Çalışan Seç</label><select id="polyHistPerson" onchange="currentPolyHistSicil=this.value;renderPolyHistory()"></select></div>
+    <div id="polyHistoryBox"></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Kaydedilmiş Eski Polivalans Verileri</h3><div id="polySnaps" class="small"></div></div>`;
+  let filtered=poly.filter(w=>currentPolyDept==='Tümü'||w.dept===currentPolyDept);
+  let need=refreshOrder||polyOrderCache.dept!==currentPolyDept||polyOrderCache.order.length!==filtered.length||!polyOrderCache.order.every(s=>filtered.some(w=>w.sicil===s));
+  if(need)polyOrderCache={dept:currentPolyDept,order:filtered.slice().sort((a,b)=>calcTotal(b)-calcTotal(a)).map(w=>w.sicil)};
+  let rows=polyOrderCache.order.map(s=>filtered.find(w=>w.sicil===s)).filter(Boolean);
+  $('polyBody').innerHTML=rows.map((w,i)=>{
+    let avg=avgComp(w).toFixed(2);
+    let comps=(w.competencies||[]).map((c,ci)=>`<div class="comp-row"><b>${c.name}</b><input type="number" min="0" max="100" value="${c.score}" oninput="this.value=cleanScoreInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();updComp('${w.sicil}',${ci},this.value)}" onblur="updComp('${w.sicil}',${ci},this.value)"></div>`).join('');
+    let total=calcTotal(w),years=expYears(w.hireDate),isPost=posPoint(w)>0;
+    return `<tr><td>${i+1}</td><td>${w.sicil}</td><td>${formatNameTR(w.name)}</td><td>${w.dept}</td><td><select onchange="updPosition('${w.sicil}',this.value)"><option value="İŞÇİ" ${!isPost?'selected':''}>İŞÇİ</option><option value="POSTABAŞI" ${isPost?'selected':''}>POSTABAŞI</option></select></td><td><b>${posPoint(w)}</b></td><td>${years} yıl</td><td><b>${expPoint(w)}</b></td><td class="comp-cell">${comps}</td><td>${avg}</td><td><b>${total.toFixed(2)}</b></td><td>${polyStatus(total)}</td></tr>`
+  }).join('')||'<tr><td colspan="12"><div class="empty-state">Bu bölümde personel bulunamadı.</div></td></tr>';
+  let opts=poly.slice().sort((a,b)=>formatNameTR(a.name).localeCompare(formatNameTR(b.name),'tr')).map(w=>`<option value="${w.sicil}" ${currentPolyHistSicil===w.sicil?'selected':''}>${formatNameTR(w.name)} - ${w.sicil}</option>`).join('');
+  $('polyHistPerson').innerHTML=opts;
+  if(!currentPolyHistSicil&&poly[0]){$('polyHistPerson').value=poly[0].sicil;currentPolyHistSicil=poly[0].sicil}
+  if(currentPolyHistSicil&&$('polyHistPerson').querySelector(`option[value="${currentPolyHistSicil}"]`))$('polyHistPerson').value=currentPolyHistSicil;
+  renderPolyHistory();
+  renderPolySnapshots();
+}
+function updCompDelayed(sic,ci,val){
+  let key=sic+'_'+ci;
+  clearTimeout(polyCompTimers[key]);
+  polyCompTimers[key]=setTimeout(()=>updComp(sic,ci,val),650);
+}
+
+function updComp(sic,ci,val){
+  let p=LS('poly',[]);
+  let w=p.find(x=>x.sicil===sic);
+  if(!w)return;
+  if(!Array.isArray(w.competencies))w.competencies=[];
+  if(!w.competencies[ci])w.competencies[ci]={name:'Yeterlilik',score:0};
+  let n=parseNumTR(val);
+  if(!Number.isFinite(n))n=0;
+  n=Math.max(0,Math.min(100,n));
+  w.competencies[ci].score=n;
+  w.name=formatNameTR(w.name);
+  SET('poly',p);
+  recordPolyHistory(w);
+  polyOrderCache={dept:'',order:[]};
+  renderPoly(true);
+}
+function updPosition(sic,val){
+  let p=LS('poly',[]);
+  let w=p.find(x=>x.sicil===sic);
+  if(!w)return;
+  let changed=[];
+  if(val==='POSTABAŞI'){
+    p.filter(x=>x.dept===w.dept&&x.sicil!==sic&&String(x.title||x.role||'').toUpperCase().includes('POSTABAŞI')).forEach(x=>{
+      x.title='İŞÇİ';x.role='İŞÇİ';changed.push(x);
+    });
+    w.title='POSTABAŞI';
+    w.role='POSTABAŞI';
+    changed.push(w);
+  }else{
+    w.title='İŞÇİ';
+    w.role='İŞÇİ';
+    changed.push(w);
+  }
+  SET('poly',p);
+  changed.forEach(recordPolyHistory);
+  polyOrderCache={dept:'',order:[]};
+  logEvent('Polivalans pozisyon güncelledi: '+w.name+' / '+val);
+  renderPoly(true);
+}
+function savePolySnapshot(){
+  let poly=LS('poly',[]);
+  let filtered=poly.filter(w=>currentPolyDept==='Tümü'||w.dept===currentPolyDept);
+  let sorted=filtered.slice().sort((a,b)=>calcTotal(b)-calcTotal(a));
+  let now=new Date(),date=now.toLocaleString('tr-TR'),iso=now.toISOString();
+  let items=sorted.map(w=>polySnapshotItem(w,date,iso));
+  let snaps=LS('polySnapshots',[]);
+  if(!Array.isArray(snaps))snaps=[];
+  snaps.push({date,iso,dept:currentPolyDept,count:sorted.length,leader:items[0]?.name||'-',items});
+  if(snaps.length>100)snaps=snaps.slice(-100);
+  SET('polySnapshots',snaps);
+  items.forEach(addPolyHistoryEntry);
+  logEvent('Polivalans sıralamasını kaydetti: '+currentPolyDept);
+  polyOrderCache={dept:'',order:[]};
+  renderPoly(true);
+  alert('Polivalans sıralaması ve toplam puan geçmişi kaydedildi.');
+}
+function printPoly(){let rows=LS('poly',[]).filter(w=>currentPolyDept==='Tümü'||w.dept===currentPolyDept).sort((a,b)=>calcTotal(b)-calcTotal(a));let now=new Date().toLocaleDateString('tr-TR');let tbl=`<div class="poly-print-report"><div class="poly-print-head"><div><h2>POLİVALANS MATRİSİ</h2><p>Mekanik Montaj Hat Dengeleme Sistemi · ${currentPolyDept}</p></div><div class="poly-print-meta"><b>Başak Traktör</b><br>Rapor Tarihi: ${now}<br>Hazırlayan: ${currentUser?.name||''}</div></div><table class="poly-print-table"><thead><tr><th style="width:4%">Sıra</th><th style="width:8%">Sicil</th><th style="width:14%">Ad Soyad</th><th style="width:9%">Bölüm</th><th style="width:9%">Pozisyon</th><th style="width:7%">Poz. P.</th><th style="width:7%">Deneyim</th><th style="width:7%">Den. P.</th><th style="width:22%">Ana Yeterlilikler</th><th style="width:6%">Ort.</th><th style="width:7%">Toplam</th></tr></thead><tbody>${rows.map((w,i)=>{let avg=((w.competencies||[]).reduce((a,c)=>a+Number(c.score||0),0)/Math.max((w.competencies||[]).length,1)).toFixed(1);let comps=(w.competencies||[]).map(c=>`<div>${c.name}: <b>${c.score}</b></div>`).join('');return `<tr><td>${i+1}</td><td>${w.sicil}</td><td><b>${w.name}</b></td><td>${w.dept}</td><td>${posPoint(w)>0?'POSTABAŞI':'İŞÇİ'}</td><td>${posPoint(w)}</td><td>${expYears(w.hireDate)} yıl</td><td>${expPoint(w)}</td><td><div class="poly-comp-list">${comps}</div></td><td>${avg}</td><td class="poly-score">${calcTotal(w).toFixed(1)}</td></tr>`}).join('')}</tbody></table></div>`;printHtml('Polivalans Matrisi - '+currentPolyDept,tbl)}
+function sampleStd(vals){if(vals.length<2)return 0;let m=vals.reduce((a,b)=>a+b,0)/vals.length;return Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1))} function fmt(n){return isFinite(n)?Number(n).toFixed(3):'-'}
+function renderSpc(){let rec=LS('spc',[]);$('spcWrap').innerHTML=`<div class="grid g2"><div class="card"><h3>SPC Veri Girişi</h3><div class="field"><label>SPC Tipi</label><select id="spcType" onchange="updateSpcLimits()">${SPC_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div><div id="spcLimits" class="spc-limit-box"></div><div class="field"><label>Ölçüm değeri</label><input id="spcVal" type="text" inputmode="decimal" placeholder="Örn: 0,25 veya 0.25" onkeydown="if(event.key==='Enter'){event.preventDefault();addSpcVal()}"></div><button class="primary" onclick="addSpcVal()">Değer Ekle</button> <button class="secondary" onclick="saveSpc()">Cp/Cpk Hesapla & Kaydet</button><div id="spcList" class="spc-value-list"></div><div id="spcCalc" class="warn" style="margin-top:10px">Ölçüm değeri girildiğinde Cp/Cpk otomatik hesaplanır.</div></div><div class="card"><h3>Grafik</h3><canvas id="spcCanvas" width="640" height="330"></canvas></div></div><div class="card" style="margin-top:16px"><h3>Eski SPC Kaydı Yazdır</h3><div class="field"><label>Yazdırılacak kayıt</label><select id="spcPrintSelect">${rec.slice().reverse().map(r=>`<option value="${r.id}">${r.date} · ${r.type} · Cpk:${fmt(r.cpk)}</option>`).join('')}</select></div><button class="ghost" onclick="printSelectedSpc()">Seçili Kaydı Grafikle Yazdır</button></div><div class="card" style="margin-top:16px"><h3>Excel'den Tanımlı Limitler</h3><div class="tablewrap"><table><thead><tr><th>SPC Tipi</th><th>LCL</th><th>İdeal</th><th>UCL</th><th>Birim</th></tr></thead><tbody>${SPC_TYPES.map(t=>{let l=SPC_LIMITS[t]||{};return `<tr><td>${t}</td><td>${l.lcl}</td><td>${l.ideal}</td><td>${l.ucl}</td><td>${l.unit||''}</td></tr>`}).join('')}</tbody></table></div></div><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Tarih</th><th>SPC</th><th>n</th><th>Ortalama</th><th>Sapma</th><th>LCL</th><th>UCL</th><th>Cp</th><th>Cpk</th><th>Değerler</th></tr></thead><tbody id="spcBody"></tbody></table></div>`;spcValues=[];updateSpcLimits();renderSpcValues();drawSpc([]);renderSpcTable()}
+function updateSpcLimits(){
+  let t=$('spcType')?.value,l=SPC_LIMITS[t]||{};
+  if($('spcLimits'))$('spcLimits').innerHTML=`<div><span>LCL</span><b>${l.lcl??'-'}</b></div><div><span>İdeal</span><b>${l.ideal??'-'}</b></div><div><span>UCL</span><b>${l.ucl??'-'}</b></div>`;
+  calcSpcLive();
+  drawSpc(spcValues);
+}
+function addSpcVal(){
+  let el=$('spcVal');
+  let v=parseNumTR(el?.value);
+  if(!Number.isFinite(v))return alert('Geçerli bir ölçüm değeri giriniz. Örn: 0,25 veya 0.25');
+  spcValues.push(v);
+  el.value='';
+  renderSpcValues();
+  calcSpcLive();
+  drawSpc(spcValues);
+}
+function renderSpcValues(){let box=$('spcList');if(!box)return;box.innerHTML=spcValues.map((v,i)=>`<div class="spc-value-item"><span>${i+1}</span><input type="number" step="0.001" value="${v}" onchange="editSpcVal(${i},this.value)"><button class="danger" onclick="delSpcVal(${i})">Sil</button></div>`).join('')||'<div class="empty-state">Henüz değer eklenmedi. Değer yazıp Enter’a basabilirsiniz.</div>'}
+function editSpcVal(i,v){v=Number(v);if(isNaN(v))return;spcValues[i]=v;renderSpcValues();calcSpcLive();drawSpc(spcValues)}
+function delSpcVal(i){spcValues.splice(i,1);renderSpcValues();calcSpcLive();drawSpc(spcValues)}
+function calcSpcLive(){
+  let box=$('spcCalc');if(!box)return;
+  if(!spcValues.length){box.innerHTML='Ölçüm değeri girildiğinde Cp/Cpk otomatik hesaplanır.';return}
+  let lim=SPC_LIMITS[$('spcType').value]||{},lsl=parseNumTR(lim.lcl),usl=parseNumTR(lim.ucl);
+  let avg=spcValues.reduce((a,b)=>a+b,0)/spcValues.length,sd=sampleStd(spcValues);
+  let cp=sd>0?(usl-lsl)/(6*sd):0,cpk=sd>0?Math.min((usl-avg)/(3*sd),(avg-lsl)/(3*sd)):0;
+  box.innerHTML=`<b>n:</b> ${spcValues.length} · <b>Ortalama:</b> ${fmt(avg)} · <b>Sapma:</b> ${fmt(sd)} · <b>Cp:</b> ${fmt(cp)} · <b>Cpk:</b> ${fmt(cpk)}`;
+}
+function saveSpc(){
+  if(!spcValues.length)return alert('Önce değer ekleyin.');
+  let lim=SPC_LIMITS[$('spcType').value]||{},
+      lsl=parseNumTR(lim.lcl),
+      usl=parseNumTR(lim.ucl),
+      ideal=parseNumTR(lim.ideal);
+  if(!Number.isFinite(lsl)||!Number.isFinite(usl))return alert('Bu SPC tipi için limit bilgisi eksik.');
+  let all=LS('spc',[]),
+      avg=spcValues.reduce((a,b)=>a+b,0)/spcValues.length,
+      sd=sampleStd(spcValues);
+  let cp=sd>0?(usl-lsl)/(6*sd):0,
+      cpk=sd>0?Math.min((usl-avg)/(3*sd),(avg-lsl)/(3*sd)):0;
+  all.push({id:Date.now(),date:new Date().toLocaleString('tr-TR'),type:$('spcType').value,values:[...spcValues],avg,min:Math.min(...spcValues),max:Math.max(...spcValues),lsl,ucl:usl,usl,ideal,sd,cp,cpk});
+  SET('spc',all);
+  logEvent('SPC kaydı ekledi: '+$('spcType').value);
+  spcValues=[];
+  renderSpc();
+}
+function renderSpcTable(){let all=LS('spc',[]).slice().reverse();$('spcBody').innerHTML=all.map(r=>`<tr><td>${r.date}</td><td>${r.type}</td><td>${r.values.length}</td><td>${fmt(r.avg)}</td><td>${fmt(r.sd)}</td><td>${fmt(r.lsl)}</td><td>${fmt(r.usl||r.ucl)}</td><td>${fmt(r.cp)}</td><td><b>${fmt(r.cpk)}</b></td><td>${r.values.join(', ')}</td></tr>`).join('')||'<tr><td colspan="10">Henüz kayıt yok.</td></tr>'}
+function drawSpc(vals){
+  let c=$('spcCanvas');if(!c)return;
+  let ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle='#d7e6f4';ctx.lineWidth=1;
+  for(let gx=50;gx<=600;gx+=110){ctx.beginPath();ctx.moveTo(gx,25);ctx.lineTo(gx,290);ctx.stroke()}
+  for(let gy=25;gy<=290;gy+=53){ctx.beginPath();ctx.moveTo(50,gy);ctx.lineTo(600,gy);ctx.stroke()}
+  ctx.strokeStyle='#16476f';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(50,25);ctx.lineTo(50,290);ctx.lineTo(600,290);ctx.stroke();
+  ctx.fillStyle='#16476f';ctx.font='12px Segoe UI';ctx.fillText('SPC Ölçüm Grafiği',52,18);
+  let lim=SPC_LIMITS[$('spcType')?.value]||{},lsl=parseNumTR(lim.lcl),usl=parseNumTR(lim.ucl),ideal=parseNumTR(lim.ideal);
+  let arr=[...vals];if(Number.isFinite(lsl))arr.push(lsl);if(Number.isFinite(usl))arr.push(usl);if(Number.isFinite(ideal))arr.push(ideal);if(!arr.length)return;
+  let min=Math.min(...arr),max=Math.max(...arr),pad=(max-min)||1;
+  function y(v){return 280-((v-min)/pad)*230}
+  function line(v,label,color){if(!Number.isFinite(v))return;ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(55,y(v));ctx.lineTo(590,y(v));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.fillText(label+': '+v,595,y(v)+4)}
+  line(usl,'UCL','#b5121b');line(lsl,'LCL','#b5121b');line(ideal,'İdeal','#16476f');
+  if(!vals.length)return;
+  ctx.strokeStyle='#16476f';ctx.lineWidth=3;ctx.beginPath();
+  vals.forEach((v,i)=>{let x=65+i*(500/Math.max(vals.length-1,1)),yy=y(v);if(i)ctx.lineTo(x,yy);else ctx.moveTo(x,yy);});
+  ctx.stroke();
+  vals.forEach((v,i)=>{let x=65+i*(500/Math.max(vals.length-1,1)),yy=y(v);ctx.fillStyle='#b5121b';ctx.beginPath();ctx.arc(x,yy,4.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#16476f';ctx.fillText(String(v),x-8,yy-8)});
+}
+function printSelectedSpc(){let id=Number($('spcPrintSelect')?.value);let r=LS('spc',[]).find(x=>Number(x.id)===id);if(!r)return alert('Yazdırılacak kayıt seçiniz.');let canvas=document.createElement('canvas');canvas.width=760;canvas.height=370;let ctx=canvas.getContext('2d'),vals=r.values||[];ctx.fillStyle='white';ctx.fillRect(0,0,760,370);ctx.strokeStyle='#d8dee8';ctx.beginPath();ctx.moveTo(60,35);ctx.lineTo(60,320);ctx.lineTo(690,320);ctx.stroke();let arr=[...vals,r.lsl,r.usl,r.ideal].filter(x=>isFinite(Number(x))).map(Number);if(arr.length){let min=Math.min(...arr),max=Math.max(...arr),pad=(max-min)||1;let y=v=>310-((v-min)/pad)*250;function h(v,label,color){ctx.strokeStyle=color;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(70,y(v));ctx.lineTo(675,y(v));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.fillText(label+': '+v,680,y(v)+4)}h(r.usl||r.ucl,'UCL','#b5121b');h(r.lsl,'LCL','#b5121b');h(r.ideal,'İdeal','#16476f');ctx.strokeStyle='#16476f';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{let x=75+i*(570/Math.max(vals.length-1,1)),yy=y(v);if(i)ctx.lineTo(x,yy);else ctx.moveTo(x,yy)});ctx.stroke()}let img=canvas.toDataURL();let tbl=`<img src="${img}" style="width:100%;max-width:780px;border:1px solid #ccc"><table><tr><th>Tarih</th><td>${r.date}</td><th>SPC</th><td>${r.type}</td></tr><tr><th>LCL</th><td>${r.lsl}</td><th>UCL</th><td>${r.usl||r.ucl}</td></tr><tr><th>İdeal</th><td>${r.ideal}</td><th>n</th><td>${r.values.length}</td></tr><tr><th>Ortalama</th><td>${fmt(r.avg)}</td><th>Sapma</th><td>${fmt(r.sd)}</td></tr><tr><th>Cp</th><td>${fmt(r.cp)}</td><th>Cpk</th><td>${fmt(r.cpk)}</td></tr><tr><th>Değerler</th><td colspan="3">${r.values.join(', ')}</td></tr></table>`;printHtml('SPC Grafik ve Değer Tablosu',tbl)}
+function renderRework(){
+  let all=LS('reworks',[]),
+      months=[...new Set(all.map(r=>(r.date||'').slice(0,7)).filter(Boolean))].sort().reverse(),
+      errors=[...new Set(all.map(r=>r.error).filter(Boolean))].sort();
+
+  $('reworkWrap').innerHTML=`
+  <div class="card no-print">
+    <h3>Yeni Rework Tanımı / İşlem Girişi</h3>
+    <div class="grid g3">
+      <div class="field"><label>Tarih</label><input id="rwDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+      <div class="field"><label>Traktör Türü</label><input id="rwModel"></div>
+      <div class="field"><label>Bölüm</label><select id="rwDept"><option value="">Seçiniz</option><option>Aktarma</option><option>Motor</option><option>Ön Aks</option><option>Depo</option><option>Diğer</option></select></div>
+      <div class="field"><label>Gelen Birim</label><select id="rwSource"><option value="">Seçiniz</option><option>Hat Çıkışı</option><option>FKK</option><option>PDİ</option></select></div>
+      <div class="field"><label>İşçilik Süresi (dk) - opsiyonel</label><input id="rwDur" type="text" inputmode="decimal" placeholder="Örn: 12,5"></div>
+    </div>
+    <div class="field"><label>Bildirilen Arıza</label><input id="rwErr"></div>
+    <div class="field"><label>Yapılan İşlem - opsiyonel</label><input id="rwAct"></div>
+    <button class="primary" onclick="saveRw()">Kaydet</button>
+  </div>
+  <div class="card no-print" style="margin-top:16px">
+    <h3>Ay ve Hata Filtresi</h3>
+    <div class="field"><label>Ay</label><select id="rwMonth" onchange="renderRwTable()"><option value="Tümü">Tümü</option>${months.map(m=>`<option>${m}</option>`).join('')}</select></div>
+    <div class="checklist">${errors.map(e=>`<label class="checkitem"><input type="checkbox" class="rwErrChk" value="${e}" onchange="renderRwTable()"> ${e}</label>`).join('')}</div>
+    <br><button class="ghost" onclick="printRw()">Seçilenleri Yazdır / PDF</button>
+  </div>
+  <div class="tablewrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Tarih</th><th>Traktör</th><th>Arıza</th><th>Yapılan İşlem</th><th>Süre</th><th>Bölüm</th><th>Durum</th><th>Kaydet</th></tr></thead>
+      <tbody id="rwBody"></tbody>
+    </table>
+  </div>`;
+  renderRwTable();
+}
+function saveRw(){
+  let dur=parseNumTR($('rwDur').value);
+  let rec={
+    id:Date.now(),
+    date:$('rwDate').value,
+    model:($('rwModel').value||'').trim(),
+    duration:Number.isFinite(dur)?dur:'',
+    error:($('rwErr').value||'').trim(),
+    action:($('rwAct').value||'').trim(),
+    dept:$('rwDept').value,
+    source:$('rwSource').value,
+    status:'Tanımlandı',
+    createdBy:currentUser.name,
+    createdSicil:currentUser.sicil
+  };
+  if(!rec.date||!rec.error)return alert('Tarih ve arıza zorunludur.');
+  if(!rec.dept)return alert('Bölüm seçiniz.');
+  if(!rec.source)return alert('Gelen Birim seçiniz.');
+  let all=LS('reworks',[]);
+  all.push(rec);
+  SET('reworks',all);
+  logEvent('Rework kaydı ekledi: '+rec.error);
+  renderRework();
+}
+function filteredRw(){let m=$('rwMonth')?.value||'Tümü',ch=[...document.querySelectorAll('.rwErrChk:checked')].map(x=>x.value);return LS('reworks',[]).filter(r=>(m==='Tümü'||(r.date||'').slice(0,7)===m)&&(!ch.length||ch.includes(r.error))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
+function renderRwTable(){
+  let rows=filteredRw();
+  $('rwBody').innerHTML=rows.map(r=>`<tr>
+    <td>${r.date}</td>
+    <td>${r.model||'-'}</td>
+    <td><b>${r.error}</b><div class="small">Ekleyen: ${r.createdBy||'-'}</div></td>
+    <td><input id="rwAct_${r.id}" value="${String(r.action||'').replace(/"/g,'&quot;')}"></td>
+    <td><input id="rwDur_${r.id}" type="number" value="${r.duration||''}"></td>
+    <td>${r.dept||''}</td>
+    <td><select id="rwSt_${r.id}">
+      <option ${r.status==='Tanımlandı'?'selected':''}>Tanımlandı</option>
+      <option ${r.status==='İşlem Girildi'?'selected':''}>İşlem Girildi</option>
+      <option ${r.status==='Bekliyor'?'selected':''}>Bekliyor</option>
+      <option ${['Tamamlandı','Çözüldü'].includes(r.status)?'selected':''}>Tamamlandı</option>
+    </select></td>
+    <td><button class="secondary" onclick="updateRw(${r.id})">Kaydet</button></td>
+  </tr>`).join('')||'<tr><td colspan="8">Kayıt bulunamadı.</td></tr>';
+}
+function updateRw(id){let all=LS('reworks',[]),r=all.find(x=>x.id===id);if(r){r.action=$('rwAct_'+id).value;r.duration=$('rwDur_'+id).value;r.status=$('rwSt_'+id).value;r.updatedBy=currentUser.name;r.updatedAt=new Date().toLocaleString('tr-TR');SET('reworks',all);logEvent('Rework kaydını güncelledi: '+r.error);renderRwTable()}} function printRw(){
+  let tbl=$('rwBody').closest('table').cloneNode(true);
+  tbl.querySelectorAll('tr').forEach(tr=>{if(tr.children.length)tr.children[tr.children.length-1].remove()});
+  printHtml('Rework Hata Listesi',tbl.outerHTML);
+}
+function renderAttendance(){let today=new Date().toISOString().slice(0,10);$('attWrap').innerHTML=`<div class="card"><div class="field"><label>Yoklama Tarihi</label><input type="date" id="attDate" value="${today}" onchange="renderAttList()"></div><div class="grid g3"><div class="card"><span class="pill">Toplam</span><strong id="attTotal">26</strong></div><div class="card"><span class="pill greenpill">Geldi</span><strong id="attOk">0</strong></div><div class="card"><span class="pill redpill">Gelmedi</span><strong id="attNo">0</strong></div></div><button class="ghost" onclick="markAll()">Herkesi Geldi İşaretle</button><button class="primary" onclick="saveAttendance()">Yoklamayı Kaydet</button><button class="ghost" onclick="printAttendance()">Seçili Tarihi Yazdır</button><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Sicil</th><th>Ad Soyad</th><th>Görev</th><th>Departman</th><th>Durum</th></tr></thead><tbody id="attBody"></tbody></table></div></div><div class="card" style="margin-top:16px"><h3>Geçmiş Yoklamalar</h3><p class="small">Sadece bugünü değil, daha önce kaydedilmiş tüm yoklama tarihlerini buradan görebilirsin.</p><div id="attHistory"></div></div>`;renderAttList();renderAttendanceHistory()}
+function renderAttendanceHistory(){let all=LS('attendance',{}),people=getAttendancePeople(),dates=Object.keys(all).sort().reverse();let box=$('attHistory');if(!box)return;if(!dates.length){box.innerHTML='<div class="empty-state">Henüz geçmiş yoklama kaydı yok.</div>';return}box.innerHTML=`<div class="att-history-list">${dates.map(d=>{let day=all[d]||{},ok=people.filter(w=>(day[w.sicil]||'Geldi')==='Geldi').length,no=people.length-ok;return `<div class="att-history-item"><b>${d}</b><span>Toplam: ${people.length}</span><span>Geldi: ${ok}</span><span>Gelmedi/İzinli: ${no}</span><button class="ghost" onclick="openAttendanceDate('${d}')">Aç</button></div>`}).join('')}</div>`}
+function openAttendanceDate(d){$('attDate').value=d;renderAttList()}
+
+function renderAttList(){let date=$('attDate').value,all=LS('attendance',{}),day=all[date]||{},people=getAttendancePeople(),ok=0,no=0;if(!people.length){$('attBody').innerHTML='<tr><td colspan="5"><div class="empty-state">Personel listesi bulunamadı.</div></td></tr>';return}$('attBody').innerHTML=people.map(w=>{let st=day[w.sicil]||'Geldi';st==='Geldi'?ok++:no++;return `<tr><td>${w.sicil}</td><td>${w.name}</td><td>${w.title||w.role||''}</td><td>${w.dept}</td><td><select class="attSelect" data-sicil="${w.sicil}" onchange="previewAttCounts()"><option ${st==='Geldi'?'selected':''}>Geldi</option><option ${st==='Gelmedi / İzinli'?'selected':''}>Gelmedi / İzinli</option></select></td></tr>`}).join('');$('attTotal').textContent=people.length;$('attOk').textContent=ok;$('attNo').textContent=no}
+function previewAttCounts(){let sels=[...document.querySelectorAll('.attSelect')],ok=sels.filter(s=>s.value==='Geldi').length,no=sels.length-ok;$('attOk').textContent=ok;$('attNo').textContent=no}
+function saveAttendance(){let date=$('attDate').value,all=LS('attendance',{});all[date]={};document.querySelectorAll('.attSelect').forEach(s=>all[date][s.dataset.sicil]=s.value);SET('attendance',all);logEvent('Yoklamayı kaydetti: '+date);renderAttList();renderAttendanceHistory();alert('Yoklama kaydedildi.')}
+function setAtt(sic,st){let date=$('attDate').value,all=LS('attendance',{});if(!all[date])all[date]={};all[date][sic]=st;SET('attendance',all);logEvent('Yoklama güncelledi: '+sic+' / '+st);renderAttList();renderAttendanceHistory()}
+function markAll(){document.querySelectorAll('.attSelect').forEach(s=>s.value='Geldi');previewAttCounts()}
+function printAttendance(){let date=$('attDate').value,people=getAttendancePeople(),all=LS('attendance',{}),day={};document.querySelectorAll('.attSelect').forEach(s=>day[s.dataset.sicil]=s.value);let rows=people.map(w=>`<tr><td>${w.sicil}</td><td>${w.name}</td><td>${w.title||w.role||''}</td><td>${w.dept}</td><td>${day[w.sicil]||'Geldi'}</td></tr>`).join('');printHtml('Yoklama - '+date,`<table><thead><tr><th>Sicil</th><th>Ad Soyad</th><th>Görev</th><th>Departman</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table>`)}
+function renderCalendar(){let y=currentMonth.getFullYear(),m=currentMonth.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),names=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],notes=LS('notes',[]);let html='<div class="cal-grid">'+['PZT','SAL','ÇAR','PER','CUM','CMT','PAZ'].map(d=>`<b style="text-align:center">${d}</b>`).join('');for(let i=0;i<start;i++)html+='<div></div>';for(let d=1;d<=days;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dayNotes=notes.filter(n=>n.date===ds&&(n.public||n.user===currentUser.sicil));html+=`<div class="day" onclick="openNote('${ds}')"><b>${d}</b>${dayNotes.map(n=>`<span class="note ${n.public?'pub':''}">${n.text}<br><small>${n.public?'👥 ':''}${n.userName||''}</small></span>`).join('')}</div>`}html+='</div>';$('notesWrap').innerHTML=`<div class="card calendar"><div class="cal-head"><button class="ghost" onclick="currentMonth.setMonth(currentMonth.getMonth()-1);renderCalendar()">‹</button><h2>${names[m]} ${y}</h2><button class="ghost" onclick="currentMonth.setMonth(currentMonth.getMonth()+1);renderCalendar()">›</button></div>${html}</div>`}
+function openNote(ds){selectedNoteDate=ds;$('noteDate').textContent=ds;$('noteText').value='';$('notePublic').checked=false;let notes=LS('notes',[]).filter(n=>n.date===ds&&(n.public||n.user===currentUser.sicil));$('noteExisting').innerHTML=notes.map(n=>`<div class="note ${n.public?'pub':''}">${n.text}<br><span class="small">${n.public?'Herkese açık':'Kişisel'} · Yazan: ${n.userName||'-'}</span></div>`).join('')||'<p class="small">Bu tarihte görünen not yok. Aynı güne birden fazla not ekleyebilirsin.</p>';$('noteModal').classList.remove('hide')} function saveNote(){let t=$('noteText').value.trim();if(!t)return;let notes=LS('notes',[]);notes.push({id:Date.now(),date:selectedNoteDate,text:t,public:$('notePublic').checked,user:currentUser.sicil,userName:currentUser.name});SET('notes',notes);logEvent('Takvime not ekledi: '+selectedNoteDate);$('noteModal').classList.add('hide');renderCalendar()}
+
+
+
+
+const TURKEY_FALLBACK_PROVINCES=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
+const BLOOD_GROUPS=['A RH+','A RH-','B RH+','B RH-','AB RH+','AB RH-','0 RH+','0 RH-'];
+let TURKEY_LOCATION_CACHE=null, TURKEY_LOCATION_LOADING=false;
+function getCountryList(){
+  try{
+    if(Intl.supportedValuesOf){
+      return [...new Set(Intl.supportedValuesOf('region').map(c=>new Intl.DisplayNames(['tr'],{type:'region'}).of(c)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+    }
+  }catch(e){}
+  return ['Türkiye','Almanya','Amerika Birleşik Devletleri','Azerbaycan','Bulgaristan','Fransa','Hollanda','İngiltere','İtalya','Rusya','Ukrayna'];
+}
+async function loadTurkeyLocations(){
+  if(TURKEY_LOCATION_CACHE)return TURKEY_LOCATION_CACHE;
+  if(TURKEY_LOCATION_LOADING)return null;
+  TURKEY_LOCATION_LOADING=true;
+  try{
+    let res=await fetch('https://turkiyeapi.dev/api/v1/provinces?limit=100');
+    let json=await res.json();
+    let arr=(json.data||json||[]).map(p=>({name:p.name, districts:(p.districts||[]).map(d=>d.name||d).filter(Boolean)})).filter(p=>p.name);
+    if(arr.length)TURKEY_LOCATION_CACHE=arr.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+  }catch(e){console.warn('İl/ilçe verisi alınamadı, yedek il listesi kullanılıyor.',e)}
+  TURKEY_LOCATION_LOADING=false;
+  if(!TURKEY_LOCATION_CACHE)TURKEY_LOCATION_CACHE=TURKEY_FALLBACK_PROVINCES.map(name=>({name,districts:[]}));
+  return TURKEY_LOCATION_CACHE;
+}
+function getTurkeyLocationsSync(){
+  return TURKEY_LOCATION_CACHE||TURKEY_FALLBACK_PROVINCES.map(name=>({name,districts:[]}));
+}
+
+function applyPersonnelCardsToBase(){
+  let cards=LS('personnelCards',null); if(!cards)return;
+  if(cards.P6767){delete cards.P6767;SET('personnelCards',cards)}
+  Object.keys(cards).forEach(k=>{if(cards[k]&&cards[k].fullName)cards[k].fullName=formatNameTR(cards[k].fullName)});
+  USERS.forEach(u=>{if(u.sicil==='P6767')return;let c=cards[u.sicil]; if(c){u.name=formatNameTR(c.fullName||u.name); u.dept=c.department||u.dept; u.role=c.position||u.role;}else{u.name=formatNameTR(u.name)}});
+  WORKERS.forEach(w=>{let c=cards[w.sicil]; if(c){w.name=formatNameTR(c.fullName||w.name); w.dept=c.department||w.dept; w.hireDate=c.hireDate||w.hireDate;}else{w.name=formatNameTR(w.name)}});
+  let poly=LS('poly',[]);
+  if(Array.isArray(poly)&&poly.length){
+    poly.forEach(w=>{
+      let c=cards[w.sicil];
+      if(c){
+        w.name=formatNameTR(c.fullName||w.name);
+        w.dept=c.department||w.dept;
+        w.hireDate=c.hireDate||w.hireDate;
+        if(!w.title)w.title='İŞÇİ';
+        if(!w.role)w.role=w.title;
+      }else{
+        w.name=formatNameTR(w.name);
+      }
+    });
+    SET('poly',poly);
+  }
+  SET('personnelCards',cards);
+}
+function calcAgeFromBirthDate(dateStr){
+  let parts=String(dateStr||'').split(/[./-]/).map(Number);
+  let d=parts[0], m=parts[1], y=parts[2];
+  if(!d||!m||!y)return '';
+  let today=new Date();
+  let age=today.getFullYear()-y;
+  let hadBirthday=(today.getMonth()+1>m)||((today.getMonth()+1===m)&&today.getDate()>=d);
+  if(!hadBirthday)age--;
+  return age>=0?age:'';
+}
+
+function personBirthdayRecords(){
+  let cards=getPersonnelCards(), today=new Date(), base=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  return Object.values(cards).filter(c=>c.fullName&&c.birthDate).map(c=>{
+    let parts=String(c.birthDate).split(/[./-]/).map(Number);
+    let d=parts[0], m=parts[1]; if(!d||!m)return null;
+    let next=new Date(today.getFullYear(),m-1,d); if(next<base)next=new Date(today.getFullYear()+1,m-1,d);
+    let diff=Math.round((next-base)/86400000);
+    let age=calcAgeFromBirthDate(c.birthDate);
+    return {...c,personnelCode:c.personnelCode,diff,age,display:`${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}`};
+  }).filter(Boolean).sort((a,b)=>a.diff-b.diff);
+}
+function openPersonnelFromBirthday(sic){if(!sic)return;selectedPersonnel=sic;show('personnel')}
+function renderBirthdays(){let list=personBirthdayRecords();$('birthdaysWrap').innerHTML=`<div class="card birth-table-card"><h3>Toplu Doğum Günü Listesi</h3><p class="small"></p><div class="tablewrap"><table><thead><tr><th>Ad Soyad</th><th>Bölüm</th><th>Pozisyon</th><th>Doğum Tarihi</th><th>Yaş</th><th>Kalan Süre</th></tr></thead><tbody>${list.map(b=>`<tr onclick="openPersonnelFromBirthday('${b.personnelCode||''}')" style="cursor:pointer"><td><b>${b.fullName}</b></td><td>${b.department||'-'}</td><td>${b.position||'-'}</td><td>${b.birthDate||'-'}</td><td><span class="age-badge">${b.age!==''?b.age:'-'}</span></td><td>${b.diff===0?'Bugün':b.diff+' gün kaldı'}</td></tr>`).join('')||'<tr><td colspan="6">Kayıt yok.</td></tr>'}</tbody></table></div></div>`}
+function seededBirthFor(sic){let n=0;String(sic||'X').split('').forEach(ch=>n+=ch.charCodeAt(0));let d=(n%28)+1,m=(Math.floor(n/7)%12)+1,y=1975+(n%30);return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`}
+function ensurePersonnelBirthdays(cards){Object.keys(cards).forEach(s=>{if(s==='P6767')return;if(s.startsWith('NEW'))return;if(cards[s]&&!cards[s].birthDate)cards[s].birthDate=seededBirthFor(s)});return cards}
+function splitBirthPlace(c){let bp=String(c.birthPlace||'');let parts=bp.split('/');if(!c.birthProvince)c.birthProvince=(parts[0]||'').trim();if(!c.birthDistrict)c.birthDistrict=(parts[1]||'').trim()}
+function getPersonnelCards(){let cards=LS('personnelCards',null);if(!cards){cards=JSON.parse(JSON.stringify(PERSONNEL_CARDS));SET('personnelCards',cards)}if(cards.P6767){delete cards.P6767;SET('personnelCards',cards)}if(cards.P2344){if(!cards.P2344.photo)cards.P2344.photo='dilara.jpeg';cards.P2344.birthProvince=cards.P2344.birthProvince||'Malatya';cards.P2344.birthDistrict=cards.P2344.birthDistrict||'Battalgazi';cards.P2344.gender=cards.P2344.gender||'KADIN';cards.P2344.blood=cards.P2344.blood||'A RH+'}Object.keys(cards).forEach(k=>{if(k.startsWith('NEW')){if(cards[k].personnelCode&&cards[k].personnelCode.startsWith('NEW'))cards[k].personnelCode='';if(cards[k].birthDate&&String(cards[k].birthDate).includes('/199'))cards[k].birthDate=''}splitBirthPlace(cards[k])});ensurePersonnelBirthdays(cards);SET('personnelCards',cards);return cards}
+function getPersonnelPeople(){
+  let cards=getPersonnelCards(),map={};
+  USERS.filter(u=>u.sicil!=='P6767').forEach(u=>{
+    let c=cards[u.sicil]||{};
+    map[u.sicil]={sicil:u.sicil,name:formatNameTR(c.fullName||u.name),role:c.position||u.role,dept:c.department||u.dept};
+  });
+  WORKERS.forEach(w=>{
+    let c=cards[w.sicil]||{};
+    map[w.sicil]={sicil:w.sicil,name:formatNameTR(c.fullName||w.name),role:c.position||w.title||w.role,dept:c.department||w.dept};
+  });
+  Object.keys(cards).forEach(s=>{
+    if(s==='P6767')return;
+    if(!map[s])map[s]={sicil:s,name:formatNameTR(cards[s].fullName||s),role:cards[s].position||'',dept:cards[s].department||''};
+  });
+  return Object.values(map).sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+}
+function renderPersonnel(){let wrap=$('personnelWrap');if(!wrap)return;if(typeof selectedPersonnel==='undefined')window.selectedPersonnel='P2344';let people=getPersonnelPeople();if(!people.length){wrap.innerHTML='<div class="card"><div class="empty-state">Personel kartı bulunamadı.</div></div>';return}if(!people.some(p=>p.sicil===selectedPersonnel))selectedPersonnel=people[0]?.sicil||'P2344';wrap.innerHTML=`<div class="personnel-layout"><div class="card"><h3>Personel Listesi</h3><div class="personnel-list">${people.map(p=>`<button class="person-card-btn ${selectedPersonnel===p.sicil?'active':''}" onclick="selectedPersonnel='${p.sicil}';renderPersonnel()"><span>${p.name}</span><small>${p.sicil}</small></button>`).join('')}</div><button class="primary" style="width:100%;margin-top:12px" onclick="newPersonnel()">Yeni Kişi Tanımla</button><button class="ghost" style="width:100%;margin-top:8px" onclick="printAllPersonnel()">Tüm Personelleri Yazdır</button></div><div class="card"><h3>Personel Tanım Kartı</h3><div id="personnelFormWrap"></div></div></div>`;renderPersonnelForm(selectedPersonnel)}
+function personnelFields(){return [
+['tc','TC Kimlik No / Pasaport No'],['fullName','Adı ve Soyadı'],
+['gender','Cinsiyet'],['birthDate','Doğum Tarihi'],
+['birthProvince','Doğum Yeri - İl'],['birthDistrict','Doğum Yeri - İlçe'],
+['address','İkametgâh Adresi'],['blood','Kan Grubu'],
+['phone','İletişim Telefonu'],['email','İletişim E-posta'],
+['personnelCode','Personel Kodu / Sicil No'],['hireDate','İşe Giriş Tarihi'],
+['department','Çalıştığı Bölüm / Departman'],['position','Unvan / Pozisyon'],
+['branch','Bağlı Şube / Firma'],['workType','Çalışma Tipi']
+]}
+function fieldInputHtml(k,l,c,readonly){
+  let val=(c[k]||'').toString().replace(/"/g,'&quot;');
+  if(k==='gender')return `<div class="field"><label>${l}</label><select id="pc_${k}" ${readonly?'disabled':''}><option value="">Seçiniz</option><option ${val==='KADIN'?'selected':''}>KADIN</option><option ${val==='ERKEK'?'selected':''}>ERKEK</option></select></div>`;
+  if(k==='blood')return `<div class="field"><label>${l}</label><select id="pc_${k}" ${readonly?'disabled':''}><option value="">Seçiniz</option>${BLOOD_GROUPS.map(b=>`<option ${val===b?'selected':''}>${b}</option>`).join('')}</select></div>`;
+  if(k==='birthProvince')return `<div class="field"><label>${l}</label><select id="pc_${k}" ${readonly?'disabled':''} onchange="renderBirthPlaceDistrict()"><option value="">Seçiniz</option></select></div>`;
+  if(k==='birthDistrict')return `<div class="field"><label>${l}</label><select id="pc_${k}" ${readonly?'disabled':''}><option value="">Seçiniz</option></select></div>`;
+  return `<div class="field"><label>${l}</label><input id="pc_${k}" value="${val}" ${readonly?'disabled':''}></div>`;
+}
+async function renderBirthPlaceProvince(){
+  let cards=getPersonnelCards(), c=cards[selectedPersonnel]||{}, sel=$('pc_birthProvince'); if(!sel)return;
+  let current=sel.dataset.cur||c.birthProvince||'';
+  sel.innerHTML='<option value="">Yükleniyor...</option>';
+  let locs=await loadTurkeyLocations();
+  locs=locs||getTurkeyLocationsSync();
+  sel.innerHTML='<option value="">Seçiniz</option>'+locs.map(p=>`<option ${current===p.name?'selected':''}>${p.name}</option>`).join('');
+  sel.dataset.cur='';
+  renderBirthPlaceDistrict();
+}
+function renderBirthPlaceDistrict(){
+  let cards=getPersonnelCards(), c=cards[selectedPersonnel]||{}, province=$('pc_birthProvince')?.value||c.birthProvince||'';
+  let sel=$('pc_birthDistrict'); if(!sel)return;
+  let current=sel.dataset.cur||c.birthDistrict||'';
+  sel.innerHTML='<option value="">Seçiniz</option>';
+  if(province){
+    let locs=getTurkeyLocationsSync();
+    let p=locs.find(x=>x.name===province);
+    let districts=(p&&p.districts&&p.districts.length)?p.districts:[];
+    sel.innerHTML='<option value="">Seçiniz</option>'+districts.map(d=>`<option ${current===d?'selected':''}>${d}</option>`).join('');
+  }
+  sel.dataset.cur='';
+}
+function renderPersonnelForm(sic){let cards=getPersonnelCards();if(!cards[sic])cards[sic]={tc:'',passport:'',fullName:'',birthDate:'',birthProvince:'',birthDistrict:'',gender:'',blood:'',address:'',phone:'',email:'',personnelCode:'',hireDate:'',department:'',position:'',branch:'',company:'',workType:'',photo:''};let c=cards[sic]||{};splitBirthPlace(c);let readonly=currentUser?.sicil!=='P2344';let fields=personnelFields();let photo=c.photo||'';let box=$('personnelFormWrap');if(!box)return;box.innerHTML=`<div class="person-photo-box"><div class="person-photo-preview">${photo?`<img src="${photo}">`:(c.fullName||'?').trim()[0]||'?'}</div><div>${readonly?'':`<div class="field"><label>Görsel Ekle / Değiştir</label><input type="file" accept="image/*" onchange="uploadPersonnelPhoto('${sic}',this)"></div>`}<button class="ghost" onclick="printPersonnel('${sic}')">Bu Personeli Yazdır</button></div></div><div class="personnel-form"><div class="personnel-section-title">1. Temel Kişisel Bilgiler</div>${fields.slice(0,10).map(([k,l])=>fieldInputHtml(k,l,c,readonly)).join('')}<div class="personnel-section-title">2. İş Bilgileri / Sicil Detayları</div>${fields.slice(10).map(([k,l])=>fieldInputHtml(k,l,c,readonly)).join('')}</div>${readonly?'<div class="warn" style="margin-top:14px">Personel kartlarını düzenleme yetkisi sadece P2344 hesabındadır.</div>':`<div class="profile-actions"><button class="primary" onclick="savePersonnel('${sic}')">Personel Kartını Kaydet</button><button class="ghost" onclick="printPersonnel('${sic}')">Yazdır</button></div>`}`;setTimeout(()=>{if($('pc_birthProvince'))$('pc_birthProvince').dataset.cur=c.birthProvince||'';if($('pc_birthDistrict'))$('pc_birthDistrict').dataset.cur=c.birthDistrict||'';renderBirthPlaceProvince()},0)}
+function savePersonnel(sic){
+  let cards=getPersonnelCards(),obj=cards[sic]||{},oldPhoto=obj.photo||'';
+  personnelFields().forEach(([k])=>{let el=$('pc_'+k);if(el)obj[k]=String(el.value||'').trim()});
+  obj.fullName=formatNameTR(obj.fullName||'');
+  obj.personnelCode=String(obj.personnelCode||sic).trim().toUpperCase();
+  if(!obj.personnelCode)return alert('Personel kodu boş bırakılamaz.');
+  if(!obj.fullName)return alert('Ad Soyad boş bırakılamaz.');
+  obj.birthPlace=[obj.birthProvince,obj.birthDistrict].filter(Boolean).join('/');
+  obj.photo=oldPhoto;
+  let saveKey=obj.personnelCode;
+  if(saveKey!==sic && cards[saveKey])return alert('Bu personel kodu zaten kayıtlı: '+saveKey);
+  cards[saveKey]=obj;
+  if(saveKey!==sic)delete cards[sic];
+  SET('personnelCards',cards);
+  selectedPersonnel=saveKey;
+  applyPersonnelCardsToBase();
+  logEvent('Personel kartı kaydetti ve ilişkili alanları güncelledi: '+(obj.fullName||saveKey));
+  renderPersonnel();
+}
+function newPersonnel(){let cards=getPersonnelCards(),id='NEW'+Date.now();cards[id]={tc:'',passport:'',fullName:'',birthDate:'',birthProvince:'',birthDistrict:'',gender:'',blood:'',address:'',phone:'',email:'',personnelCode:'',hireDate:'',department:'',position:'',branch:'',company:'',workType:'',photo:''};SET('personnelCards',cards);selectedPersonnel=id;renderPersonnel()}
+function uploadPersonnelPhoto(sic,input){let file=input.files&&input.files[0];if(!file)return;let reader=new FileReader();reader.onload=e=>{let cards=getPersonnelCards();if(!cards[sic])cards[sic]={personnelCode:sic};cards[sic].photo=e.target.result;SET('personnelCards',cards);logEvent('Personel görseli ekledi: '+sic);renderPersonnelForm(sic)};reader.readAsDataURL(file)}
+function personnelPrintHtml(c){let photo=c.photo?`<img src="${c.photo}">`:`<span>${(c.fullName||'?').trim()[0]||'?'}</span>`;let always=['tc','fullName','gender','birthDate','birthProvince','birthDistrict','address','blood','phone','email','personnelCode','hireDate','department','position','workType'];let fields=personnelFields().filter(([k,l])=>always.includes(k)||(c[k]&&String(c[k]).trim()));let rows=fields.map(([k,l])=>`<div class="personnel-print-field"><label>${l}</label><span>${c[k]||''}</span></div>`).join('');return `<div class="personnel-print-card pretty"><div class="personnel-print-top"><div class="personnel-print-photo">${photo}</div><div><h3>${c.fullName||'Personel Tanım Kartı'}</h3><div class="sub"><b>Sicil:</b> ${c.personnelCode||''} &nbsp; | &nbsp; <b>Bölüm:</b> ${c.department||''}</div><div class="sub"><b>Pozisyon:</b> ${c.position||''} &nbsp; | &nbsp; <b>Çalışma Tipi:</b> ${c.workType||''}</div></div></div><div class="personnel-print-grid">${rows}</div><div class="personnel-print-footer"><span>Başak Traktör Mekanik Montaj Hat Dengeleme Sistemi</span><span>Personel Tanım Kartı</span></div></div>`}
+function printAllPersonnel(){let cards=getPersonnelCards();let body=Object.keys(cards).map(s=>`<h3>${cards[s].fullName||s}</h3>${personnelPrintHtml(cards[s])}<div style="page-break-after:always"></div>`).join('');printHtml('Tüm Personel Tanım Kartları',body)}
+
+function printPersonnel(sic){let cards=getPersonnelCards(),c=cards[sic]||{};printHtml('Personel Tanım Kartı - '+(c.fullName||sic),personnelPrintHtml(c))}
+function renderLogs(){if(currentUser?.sicil!=='P2344'){$('logsWrap').innerHTML='<div class="card"><div class="warn">Bu sayfa sadece Feyza Dilara KUTUKIZ hesabına açıktır.</div></div>';return}let logs=LS('logs',[]);$('logsWrap').innerHTML=`<div class="card"><h3>Kullanıcı Şifre Yönetimi</h3><p class="small">Güvenlik nedeniyle şifreler açık şekilde gösterilmez. Yönetici isterse kullanıcı şifresini sicil numarasına sıfırlayabilir.</p>${USERS.map(u=>`<div class="birthday-item"><div><b>${u.name}</b><span>${u.sicil} · ${u.role}</span></div><button class="ghost" onclick="resetUserPass('${u.sicil}')">Şifreyi Sicile Sıfırla</button></div>`).join('')}</div><div class="card" style="margin-top:16px"><h3>Sistem Hareket Kayıtları</h3><div class="tablewrap"><div class="logline" style="font-weight:900;background:#f3f6fa"><div>Tarih</div><div>Kullanıcı</div><div>İşlem / Cihaz</div></div>${logs.map(l=>`<div class="logline"><div>${l.date}</div><div><b>${l.name}</b><br><span class="small">${l.sicil}</span></div><div>${l.action}<br><span class="small">${l.device||''}</span></div></div>`).join('')||'<p style="padding:15px">Henüz hareket kaydı yok. Giriş ve kayıt işlemleri yapıldıkça burada görünecek.</p>'}</div></div>`}
+
+const CSS_FOR_PRINT=`@page{size:A4 portrait;margin:10mm}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1f2937;margin:0;background:#fff}
+.print-report{max-width:100%;margin:0 auto}
+.print-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border-bottom:4px solid #b5121b;padding:0 0 12px 0;margin-bottom:14px}
+.print-header .brand-left{display:flex;align-items:center;gap:14px}
+.print-header .brand-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.print-logo{height:48px;object-fit:contain}
+.print-title h1{margin:0;color:#16476f;font-size:21px;line-height:1.2;font-weight:900}
+.print-title .sub{margin-top:3px;color:#475467;font-size:11px}
+.print-meta{border:1px solid #dbe6f3;border-radius:12px;padding:10px 12px;background:#f8fbff;min-width:210px}
+.print-meta .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:11px}
+.print-meta .row b{color:#16476f}
+.print-section{margin:14px 0 0 0}
+.print-section-title{margin:0 0 8px 0;padding:8px 12px;border-left:5px solid #16476f;background:linear-gradient(90deg,#f4f8fd 0%,#ffffff 100%);font-size:14px;color:#16476f;font-weight:900}
+
+.print-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.print-kpi{border:1px solid #dbe6f3;border-radius:12px;padding:10px;background:#fff}
+.print-kpi .label{font-size:10px;color:#667085;text-transform:uppercase;letter-spacing:.3px}
+.print-kpi .value{font-size:18px;font-weight:900;margin-top:4px;color:#16476f}
+.print-kpi.red .value{color:#b5121b}
+svg{max-width:100%}
+.poly-history-svg,.poly-history-svg.total-score,.poly-history-svg.comp-score{width:100%;height:auto;border:1px solid #dbe6f3;border-radius:12px;background:#fff}
+.poly-chart-title{font-size:14px;font-weight:900;color:#16476f;margin:12px 0 6px}
+.poly-chart-subtitle{font-size:12px;font-weight:900;color:#0e2c49;margin:10px 0 4px}
+.poly-comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.poly-comp-chart{break-inside:avoid;border:1px solid #dbe6f3;border-radius:12px;padding:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{border:1px solid #dbe6f3;padding:6px 7px;vertical-align:top}
+th{background:#16476f;color:#fff;font-weight:700}
+tr:nth-child(even) td{background:#f8fbff}
+.small{font-size:11px;color:#667085}
+.footer-note{margin-top:14px;padding-top:8px;border-top:1px solid #dbe6f3;font-size:10px;color:#667085;display:flex;justify-content:space-between;gap:12px}
+.no-print{display:none!important}
+button,input,select,textarea{display:none!important}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.poly-comp-chart{break-inside:avoid-page}.print-summary{break-inside:avoid}.print-section{break-inside:avoid-page}}
+`;
+function cleanForPrint(rawHtml){
+  let d=document.createElement('div');
+  d.innerHTML=rawHtml||'';
+  d.querySelectorAll('.no-print,button,.history-actions').forEach(x=>x.remove());
+  d.querySelectorAll('input,select,textarea').forEach(x=>{
+    let span=document.createElement('span');
+    if(x.tagName==='SELECT') span.textContent=x.options[x.selectedIndex]?.text||x.value||'';
+    else span.textContent=x.value||x.textContent||'';
+    span.style.display='inline-block';
+    span.style.minWidth='40px';
+    span.style.fontWeight='700';
+    x.replaceWith(span);
+  });
+  return d.innerHTML;
+}
+function getBrandAssets(){
+  let base=window.location.href;
+  return {
+    basak:new URL('basak-logo.png',base).href,
+    asko:new URL('asko-logo.png',base).href
+  };
+}
+function openPrintWindow(title, bodyHtml){
+  let w=window.open('','_blank');
+  if(!w)return alert('Yazdırma penceresi açılamadı.');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>'+CSS_FOR_PRINT+'</style></head><body>'+bodyHtml+'</body></html>');
+  w.document.close();
+  setTimeout(()=>w.print(),350);
+}
+function printHtml(title,body){
+  let brands=getBrandAssets();
+  let wrapper=`<div class="print-report">
+    <div class="print-header">
+      <div class="brand-left">
+        <img class="print-logo" src="${brands.basak}">
+        <div class="print-title">
+          <h1>Mekanik Montaj Hat Dengeleme Sistemi</h1>
+          
+        </div>
+      </div>
+      <div class="brand-right">
+        <img class="print-logo" src="${brands.asko}">
+        <div class="print-meta">
+          <div class="row"><span>Rapor</span><b>${title}</b></div>
+          <div class="row"><span>Tarih</span><b>${new Date().toLocaleString('tr-TR')}</b></div>
+          <div class="row"><span>Hazırlayan</span><b>${currentUser?currentUser.name:'Sistem'}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="print-section">${cleanForPrint(body)}</div>
+  </div>`;
+  openPrintWindow(title, wrapper);
+}
+function buildPolyPrintReport(person,hist,reportTitle,recordDate){
+  let brands=getBrandAssets();
+  let rows=hist.slice().reverse().map(h=>`<tr><td>${h.date||'-'}</td><td>${h.position||'-'}</td><td>${Number(h.posPoint||0)}</td><td>${Number(h.expPoint||0)}</td><td>${Number(h.avg||0)}</td><td>${Number(h.total||0)}</td><td>${(h.comps||[]).map(c=>`${c.name}: ${c.score}`).join('<br>')}</td></tr>`).join('');
+  let current=hist[hist.length-1]||{};
+  let compNames=[];hist.forEach(it=>(it.comps||[]).forEach(c=>{if(c.name&&!compNames.includes(c.name))compNames.push(c.name)}));
+  let compSummary=compNames.map(name=>`${name}: ${Number((current.comps||[]).find(c=>c.name===name)?.score||0)}`).join(' · ');
+  return `<div class="print-report">
+    <div class="print-header">
+      <div class="brand-left">
+        <img class="print-logo" src="${brands.basak}">
+        <div class="print-title">
+          <h1>Mekanik Montaj Hat Dengeleme Sistemi</h1>
+          <div class="sub">Polivalans Geçmiş ve Grafik Raporu</div>
+        </div>
+      </div>
+      <div class="brand-right">
+        <img class="print-logo" src="${brands.asko}">
+        <div class="print-meta">
+          <div class="row"><span>Rapor</span><b>${reportTitle}</b></div>
+          <div class="row"><span>Rapor Tarihi</span><b>${recordDate||new Date().toLocaleString('tr-TR')}</b></div>
+          <div class="row"><span>Hazırlayan</span><b>${currentUser?currentUser.name:'Sistem'}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="print-section">
+      <div class="print-section-title">Çalışan Bilgileri</div>
+      <div class="print-summary">
+        <div class="print-kpi"><div class="label">Çalışan</div><div class="value" style="font-size:15px">${formatNameTR(person?.name||'')}</div></div>
+        <div class="print-kpi"><div class="label">Sicil</div><div class="value">${person?.sicil||''}</div></div>
+        <div class="print-kpi"><div class="label">Bölüm</div><div class="value" style="font-size:15px">${person?.dept||''}</div></div>
+        <div class="print-kpi red"><div class="label">Güncel Genel Puan</div><div class="value">${Number(current.total||0).toFixed(2)}</div></div>
+      </div>
+      <div class="small" style="margin-top:6px"><b>Güncel Yeterlilikler:</b> ${compSummary||"-"}</div>
+    </div>
+    <div class="print-section">
+      <div class="print-section-title">1. Genel Puan Grafiği</div>
+      ${polyHistorySvg(hist)}
+    </div>
+    <div class="print-section">
+      <div class="print-section-title">2. Yeterlilik Bazlı Grafikler</div>
+      ${polyCompetencyCharts(hist)}
+    </div>
+    <div class="print-section">
+      <div class="print-section-title">3. Geçmiş Kayıt Tablosu</div>
+      <table><thead><tr><th>Tarih</th><th>Pozisyon</th><th>Poz. Puan</th><th>Den. Puan</th><th>Ana Yet. Ort.</th><th>Toplam</th><th>Yeterlilik Detayı</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+  </div>`;
+}
+function printPolyReport(person,hist,reportTitle,recordDate){
+  openPrintWindow(reportTitle, buildPolyPrintReport(person,hist,reportTitle,recordDate));
+}
+
+try{seed()}catch(e){console.warn('Başlangıç seed hatası:',e)}
+try{tryRestoreSession()}catch(e){}
+bootCloud();
+</script>
+</body>
+</html>
